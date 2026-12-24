@@ -26,3 +26,10 @@
 
 - [Source repository](https://github.com/kentsmallt/ai-creator-tools)
 - [Sitemap](https://kentsmallt.github.io/ai-creator-tools/sitemap.xml)
+
+## More Free Tools & Sister Hubs
+
+- [DevSecOps & AI Agent Kits](https://kentsmallt.github.io/devsecops-kits/): Free client-side AI security, GEO, and GTM browser micro-tools.
+- [6 Business & Creator Calculators](https://kentsmallt.github.io/devsecops-kits/kits/): E-commerce profit & CRO, SaaS churn, agency pricing, B2B outreach, creator monetization, and solopreneur AI vault calculators.
+- [Shorts Studio MCP](https://kentsmallt.github.io/shorts-studio-mcp/): Local Python FFmpeg MCP server for 9:16 Shorts/TikTok/Reels automation.
+- [RivalBrief](https://kentsmallt.github.io/rivalbrief/): Free competitor landing-page comparison and Markdown battlecard generator.
