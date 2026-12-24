@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SRT Subtitle Time Shifter &amp; FPS Drift Fixer (Free, 100% Local)</title>
+<meta name="description" content="Shift SRT subtitle timestamps earlier or later by milliseconds or seconds and fix 23.976/24/25/29.97/30 FPS drift. 100% client-side in your browser — files never upload.">
+<link rel="canonical" href="https://kentsmallt.github.io/ai-creator-tools/srt-time-shifter/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AI Creator Tools Hub">
+<meta property="og:title" content="SRT Subtitle Time Shifter &amp; FPS Drift Fixer (Free, 100% Local)">
+<meta property="og:description" content="Fix out-of-sync SRT subtitles with fixed millisecond offset and PAL/NTSC FPS drift correction. Runs 100% in your browser with zero uploads.">
+<meta property="og:url" content="https://kentsmallt.github.io/ai-creator-tools/srt-time-shifter/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="SRT Subtitle Time Shifter &amp; FPS Drift Fixer (Free, 100% Local)">
+<meta name="twitter:description" content="Shift SRT subtitle timing and fix FPS drift locally in your browser. Zero uploads, zero signup.">
+<meta name="theme-color" content="#0b1020">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⏱️</text></svg>">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "SRT Subtitle Time Shifter & FPS Drift Fixer",
+  "url": "https://kentsmallt.github.io/ai-creator-tools/srt-time-shifter/",
+  "description": "Free browser-based SRT subtitle time shifter and frame-rate (23.976, 24, 25, 29.97, 30 FPS) drift fixer. Files never leave your device.",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Any (runs in the browser)",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "AI Creator Tools Hub",
+    "url": "https://kentsmallt.github.io/ai-creator-tools/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to shift SRT subtitle timestamps and fix FPS drift",
+  "step": [
+    {"@type": "HowToStep", "name": "Load your SRT file", "text": "Paste raw .srt text or drag and drop an .srt file into the browser editor. Nothing is uploaded to any server."},
+    {"@type": "HowToStep", "name": "Set time offset or FPS conversion", "text": "Enter a positive or negative offset in milliseconds or seconds (for constant sync delay), and optionally pick Source FPS and Target FPS to fix gradual PAL/NTSC drift."},
+    {"@type": "HowToStep", "name": "Preview the before/after cue diff", "text": "Verify the first few shifted timestamps in the live diff table and keep negative timestamps clamped to 00:00:00,000 if shifting earlier."},
+    {"@type": "HowToStep", "name": "Copy or download the fixed SRT", "text": "Click Copy Output or Download .srt to save your synced subtitle file immediately."}
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "When should I use a fixed time offset vs. FPS drift correction?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Use a fixed time offset (ms or seconds) when subtitles are consistently early or late by the same amount from start to finish. Use FPS drift correction (for example 25 FPS to 23.976 FPS) when subtitles start in sync but drift progressively further off later in the video."}
+    },
+    {
+      "@type": "Question",
+      "name": "Do my subtitle files get uploaded to a server?",
+      "acceptedAnswer": {"@type": "Answer", "text": "No. Parsing, scaling, shifting, and exporting happen 100% locally in your browser using JavaScript."}
+    },
+    {
+      "@type": "Question",
+      "name": "What happens if a negative offset pushes a cue before 00:00:00,000?",
+      "acceptedAnswer": {"@type": "Answer", "text": "With Clamp negative timestamps enabled, any start time below zero is clamped to 00:00:00,000 and the end time stays at least 1 millisecond after start so media players will not reject the cue."}
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "AI Creator Tools Hub", "item": "https://kentsmallt.github.io/ai-creator-tools/"},
+    {"@type": "ListItem", "position": 2, "name": "SRT Subtitle Time Shifter & FPS Drift Fixer", "item": "https://kentsmallt.github.io/ai-creator-tools/srt-time-shifter/"}
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site"><div class="nav"><a class="brand" href="../">🛠️ AI Creator Tools Hub</a><nav aria-label="Tools"><a href="../">Hub</a><a href="../shopify-discount-returns-profit/">Discount &amp; Returns</a><a href="../shopify-margin-calc/">Margin Calc</a><a href="../srt-time-shifter/" aria-current="page">SRT Shifter</a><a href="../shorts-safezone-srt/">Shorts Safe Zone</a><a href="../opusclip-alternative/">OpusClip Alt</a><a href="../notion-web-clipper-alternative/">Notion Clipper Alt</a></nav></div></header>
+<main>
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../">Home</a> / <span>SRT Subtitle Time Shifter &amp; FPS Drift Fixer</span></nav>
+<div class="pill-note">🔒 100% Client-Side · Zero Uploads · Your .srt File Never Leaves Your Browser</div>
+<h1>SRT Subtitle Time Shifter &amp; FPS Drift Fixer</h1>
+<p class="lead">Shift all SRT timestamps earlier or later by exact milliseconds or seconds, or fix gradual PAL/NTSC frame-rate drift (23.976, 24, 25, 29.97, 30 FPS) instantly in your browser.</p>
+
+<section class="cols" aria-label="SRT Shifter">
+  <div class="card">
+    <h2>1. Input SRT &amp; Timing Controls</h2>
+    <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Upload or drop SRT file">
+      Drop an <strong>.srt</strong> file here, or <label for="fileInput" style="display:inline;color:var(--accent);cursor:pointer;margin:0">browse file</label>
+      <input id="fileInput" type="file" accept=".srt,text/plain" style="display:none">
+    </div>
+    <div class="btn-group" style="margin-bottom:10px">
+      <button type="button" id="loadSampleBtn" class="primary btn-sm">Load Sample SRT</button>
+      <button type="button" id="clearBtn" class="btn-sm">Clear</button>
+    </div>
+    <label for="srtInput">Paste SRT Subtitles</label>
+    <textarea id="srtInput" placeholder="1&#10;00:00:01,000 --> 00:00:03,500&#10;Paste your .srt content here or click Load Sample SRT"></textarea>
+
+    <div class="row">
+      <div>
+        <label for="offsetVal">Fixed Time Offset (+ later / - earlier)</label>
+        <input id="offsetVal" type="number" step="100" value="0">
+      </div>
+      <div>
+        <label for="offsetUnit">Unit</label>
+        <select id="offsetUnit">
+          <option value="ms">Milliseconds (ms)</option>
+          <option value="s">Seconds (s)</option>
+        </select>
+      </div>
+    </div>
+    <div class="btn-group">
+      <button type="button" class="btn-sm" data-shift="-1000">-1000 ms</button>
+      <button type="button" class="btn-sm" data-shift="-500">-500 ms</button>
+      <button type="button" class="btn-sm" data-shift="500">+500 ms</button>
+      <button type="button" class="btn-sm" data-shift="2000">+2000 ms</button>
+    </div>
+
+    <div class="row">
+      <div>
+        <label for="srcFps">Source FPS (optional drift fix)</label>
+        <select id="srcFps">
+          <option value="none">None (no FPS scaling)</option>
+          <option value="23.976">23.976 fps (NTSC Film)</option>
+          <option value="24">24 fps (Cinema)</option>
+          <option value="25">25 fps (PAL)</option>
+          <option value="29.97">29.97 fps (NTSC Video)</option>
+          <option value="30">30 fps</option>
+        </select>
+      </div>
+      <div>
+        <label for="dstFps">Target FPS</label>
+        <select id="dstFps">
+          <option value="none">Same as source</option>
+          <option value="23.976">23.976 fps (NTSC Film)</option>
+          <option value="24">24 fps (Cinema)</option>
+          <option value="25">25 fps (PAL)</option>
+          <option value="29.97">29.97 fps (NTSC Video)</option>
+          <option value="30">30 fps</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="checks" style="margin-top:12px">
+      <label><input id="clampZero" type="checkbox" checked> Clamp negative timestamps to 00:00:00,000</label>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="out-head" style="margin-top:0">
+      <h2 style="margin:0">2. Shifted SRT Output</h2>
+      <div class="btn-group" style="margin-top:0">
+        <button type="button" data-copy="srtOutput" class="btn-sm">Copy Output</button>
+        <button type="button" data-dl="srtOutput" data-file="shifted-subtitles.srt" class="primary btn-sm">Download .srt</button>
+      </div>
+    </div>
+    <p class="small" id="srtStatus">Waiting for SRT input…</p>
+    <h3 style="margin:12px 0 6px;font-size:1rem">Live Diff Preview (First 5 Cues)</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>#</th><th>Original</th><th>Shifted</th></tr></thead>
+        <tbody id="diffBody"><tr><td colspan="3" class="small">Paste or load a sample SRT to preview cue changes.</td></tr></tbody>
+      </table>
+    </div>
+    <h3 style="margin:14px 0 6px;font-size:1rem">Full Output</h3>
+    <pre id="srtOutput"></pre>
+  </div>
+</section>
+
+<aside class="cta">
+  <h2>Subtitles Synced? Burn Captions, 9:16 Crop &amp; −14 LUFS Locally in 1 Command</h2>
+  <p>Use <strong>Shorts Studio MCP</strong> (open-source local Python + FFmpeg MCP server for Claude Desktop &amp; Cursor) to turn long-form footage into 9:16 Shorts/Reels with zero watermarks, zero cloud uploads, and zero monthly subscription fees.</p>
+  <div class="row" style="justify-content:flex-start">
+    <a class="btn primary" href="https://kentsmallt.github.io/shorts-studio-mcp/">Explore Shorts Studio MCP →</a>
+    <a class="btn" href="../shorts-safezone-srt/">Check 9:16 Safe Zones &amp; Clean SRT</a>
+    <a class="btn" href="https://nutty230.gumroad.com/?utm_source=ai-creator-tools&amp;utm_medium=srt-time-shifter" rel="noopener">Browse Creator Kits on Gumroad</a>
+  </div>
+</aside>
+
+<section class="faq">
+  <h2>Frequently Asked Questions</h2>
+  <details><summary>How does FPS drift correction work?</summary><p>When subtitles were timed for a 25 fps PAL release but your video plays at 23.976 fps, every timestamp drifts progressively earlier. Multiplying each timestamp by <code>Source FPS ÷ Target FPS</code> (e.g. 25 ÷ 23.976 ≈ 1.04271) stretches or compresses the timeline smoothly before applying your fixed offset.</p></details>
+  <details><summary>Does this tool preserve multi-line subtitles and UTF-8 characters?</summary><p>Yes. Only the <code>HH:MM:SS,mmm --&gt; HH:MM:SS,mmm</code> timecode lines are modified; cue numbers, line breaks, emojis, and non-English UTF-8 text remain intact.</p></details>
+  <details><summary>Is there a file size limit or signup wall?</summary><p>No signup and no server upload. Everything executes locally in your browser tab.</p></details>
+</section>
+
+<section aria-label="Related Tools">
+  <h2>More Free Creator Tools</h2>
+  <div class="grid">
+    <article class="card"><h3><a href="../shorts-safezone-srt/">9:16 Safe Zone &amp; SRT Caption Cleaner</a></h3><p>Check TikTok/Shorts/Reels UI danger zones and fix overlapping or over-long mobile caption lines.</p></article>
+    <article class="card"><h3><a href="../opusclip-alternative/">OpusClip Alternative Comparison (2026)</a></h3><p>Honest cost and workflow comparison: cloud AI clipping subscriptions vs. local FFmpeg automation.</p></article>
+    <article class="card"><h3><a href="https://kentsmallt.github.io/shorts-studio-mcp/">Shorts Studio MCP (Local FFmpeg)</a></h3><p>Zero-watermark local vertical video pipeline for Claude Desktop, Cursor, and CLI scripts.</p></article>
+  </div>
+</section>
+</main>
+<footer>Free, 100% client-side tools: nothing you paste or upload leaves your browser. · <a href="../llms.txt">llms.txt</a> · <a href="https://nutty230.gumroad.com/?utm_source=ai-creator-tools&amp;utm_medium=footer" rel="noopener">Pro bundles on Gumroad</a></footer>
+<script src="../assets/common.js"></script>
+<script>
+(function () {
+  "use strict";
+  var SAMPLE_SRT = [
+    "1",
+    "00:00:01,000 --> 00:00:03,200",
+    "Welcome back! Today we fix out-of-sync captions.",
+    "",
+    "2",
+    "00:00:03,500 --> 00:00:06,400",
+    "No uploads, no watermarks, 100% local in your browser.",
+    "",
+    "3",
+    "00:00:10,000 --> 00:00:13,500",
+    "Shift by exact milliseconds or stretch PAL 25fps to 23.976fps.",
+    "",
+    "4",
+    "00:01:00,000 --> 00:01:04,000",
+    "Notice how FPS drift grows larger at the one-minute mark."
+  ].join("\n");
+
+  var TC_RE = /(\d{1,2}):(\d{2}):(\d{2})[,.](\d{3})\s*-->\s*(\d{1,2}):(\d{2}):(\d{2})[,.](\d{3})/;
+
+  function toMs(h, m, s, ms) {
+    return ((parseInt(h, 10) * 3600 + parseInt(m, 10) * 60 + parseInt(s, 10)) * 1000) + parseInt(ms, 10);
+  }
+  function pad(n, w) { var s = String(n); while (s.length < w) s = "0" + s; return s; }
+  function fmtMs(total) {
+    var neg = total < 0;
+    var t = Math.abs(Math.round(total));
+    var ms = t % 1000; t = Math.floor(t / 1000);
+    var s = t % 60; t = Math.floor(t / 60);
+    var m = t % 60; var h = Math.floor(t / 60);
+    return (neg ? "-" : "") + pad(h, 2) + ":" + pad(m, 2) + ":" + pad(s, 2) + "," + pad(ms, 3);
+  }
+
+  function processSrt() {
+    var raw = document.getElementById("srtInput").value;
+    var offsetRaw = parseFloat(document.getElementById("offsetVal").value);
+    if (!isFinite(offsetRaw)) offsetRaw = 0;
+    var unit = document.getElementById("offsetUnit").value;
+    var offsetMs = unit === "s" ? offsetRaw * 1000 : offsetRaw;
+    var srcFps = document.getElementById("srcFps").value;
+    var dstFps = document.getElementById("dstFps").value;
+    var ratio = (srcFps !== "none" && dstFps !== "none") ? (parseFloat(srcFps) / parseFloat(dstFps)) : 1;
+    var clamp = document.getElementById("clampZero").checked;
+
+    if (!raw.trim()) {
+      document.getElementById("srtOutput").textContent = "";
+      document.getElementById("srtStatus").textContent = "Waiting for SRT input…";
+      document.getElementById("diffBody").innerHTML = "<tr><td colspan='3' class='small'>Paste or load a sample SRT to preview cue changes.</td></tr>";
+      return;
+    }
+
+    var lines = raw.replace(/\r\n/g, "\n").replace(/\r/g, "\n").split("\n");
+    var cueCount = 0, clampedCount = 0;
+    var diffs = [];
+    var outLines = lines.map(function (line) {
+      var m = line.match(TC_RE);
+      if (!m) return line;
+      cueCount++;
+      var sOld = toMs(m[1], m[2], m[3], m[4]);
+      var eOld = toMs(m[5], m[6], m[7], m[8]);
+      var sNew = Math.round(sOld * ratio + offsetMs);
+      var eNew = Math.round(eOld * ratio + offsetMs);
+      if (clamp && sNew < 0) { sNew = 0; clampedCount++; }
+      if (clamp && eNew <= sNew) { eNew = sNew + Math.max(1, eOld - sOld); }
+      var origStr = fmtMs(sOld) + " --> " + fmtMs(eOld);
+      var newStr = fmtMs(sNew) + " --> " + fmtMs(eNew);
+      if (diffs.length < 5) diffs.push({ idx: cueCount, orig: origStr, shifted: newStr });
+      return line.replace(TC_RE, newStr);
+    });
+
+    document.getElementById("srtOutput").textContent = outLines.join("\n");
+    var ratioTxt = ratio !== 1 ? (" · FPS scale ×" + ratio.toFixed(5)) : "";
+    var clampTxt = clampedCount ? (" · " + clampedCount + " cue(s) clamped to 00:00:00,000") : "";
+    document.getElementById("srtStatus").textContent =
+      "Processed " + cueCount + " cue(s) · Offset " + (offsetMs >= 0 ? "+" : "") + Math.round(offsetMs) + " ms" + ratioTxt + clampTxt;
+
+    document.getElementById("diffBody").innerHTML = diffs.length ? diffs.map(function (d) {
+      return "<tr><td>" + d.idx + "</td><td><code>" + d.orig + "</code></td><td><code class='ok'>" + d.shifted + "</code></td></tr>";
+    }).join("") : "<tr><td colspan='3' class='small'>No valid SRT timecodes found. Expected format: 00:00:01,000 --&gt; 00:00:03,500</td></tr>";
+  }
+
+  document.getElementById("loadSampleBtn").addEventListener("click", function () {
+    document.getElementById("srtInput").value = SAMPLE_SRT;
+    processSrt();
+  });
+  document.getElementById("clearBtn").addEventListener("click", function () {
+    document.getElementById("srtInput").value = "";
+    processSrt();
+  });
+  document.querySelectorAll("button[data-shift]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      document.getElementById("offsetUnit").value = "ms";
+      var cur = parseFloat(document.getElementById("offsetVal").value) || 0;
+      document.getElementById("offsetVal").value = cur + parseInt(btn.getAttribute("data-shift"), 10);
+      processSrt();
+    });
+  });
+
+  function loadFile(file) {
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function () { document.getElementById("srtInput").value = String(reader.result || ""); processSrt(); };
+    reader.readAsText(file);
+  }
+  document.getElementById("fileInput").addEventListener("change", function (e) { loadFile(e.target.files[0]); });
+  var dz = document.getElementById("dropzone");
+  dz.addEventListener("dragover", function (e) { e.preventDefault(); dz.classList.add("drag"); });
+  dz.addEventListener("dragleave", function () { dz.classList.remove("drag"); });
+  dz.addEventListener("drop", function (e) { e.preventDefault(); dz.classList.remove("drag"); if (e.dataTransfer.files[0]) loadFile(e.dataTransfer.files[0]); });
+
+  ["srtInput", "offsetVal", "offsetUnit", "srcFps", "dstFps", "clampZero"].forEach(function (id) {
+    var el = document.getElementById(id);
+    el.addEventListener("input", processSrt);
+    el.addEventListener("change", processSrt);
+  });
+})();
+</script>
+</body>
+</html>

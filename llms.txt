@@ -8,6 +8,11 @@
 - [mcp.json Security Linter](https://kentsmallt.github.io/ai-creator-tools/mcp-security-linter/): Score Claude Desktop / Cursor MCP configs for hardcoded secrets, unpinned npx packages, broad filesystem or shell access and HTTP endpoints.
 - [Shorts 9:16 Safe-Zone Checker + SRT Cleaner](https://kentsmallt.github.io/ai-creator-tools/shorts-safezone-srt/): Preview TikTok, YouTube Shorts and Reels UI danger zones and clean SRT/VTT captions for mobile.
 - [Ecommerce Margin & Price-Drop Calculator](https://kentsmallt.github.io/ai-creator-tools/shopify-margin-calc/): Net margin after COGS, fees, shipping, ads and refunds, plus competitor price-drop vs bundle simulation.
+- [Shopify Discount & Returns True Net Profit Calculator](https://kentsmallt.github.io/ai-creator-tools/shopify-discount-returns-profit/): Calculate true Shopify net profit, break-even ROAS, and margin erosion after promo codes, COGS, fees, and non-recoverable return costs.
+- [SRT Subtitle Time Shifter & FPS Drift Fixer](https://kentsmallt.github.io/ai-creator-tools/srt-time-shifter/): Shift .srt timestamps by exact milliseconds or seconds and fix 23.976/24/25/29.97/30 FPS drift 100% locally in your browser.
+- [OpusClip Alternative Comparison (2026)](https://kentsmallt.github.io/ai-creator-tools/opusclip-alternative/): Honest December 2026 comparison of OpusClip (- [Ecommerce Margin & Price-Drop Calculator](https://kentsmallt.github.io/ai-creator-tools/shopify-margin-calc/): Net margin after COGS, fees, shipping, ads and refunds, plus competitor price-drop vs bundle simulation.
+5-$29/mo) vs. local open-source FFmpeg Shorts Studio MCP with a 12-month cost calculator.
+- [Notion Web Clipper Alternative + HTML-to-Markdown Cleaner](https://kentsmallt.github.io/ai-creator-tools/notion-web-clipper-alternative/): Honest Notion Web Clipper alternative comparison plus a free browser-based HTML to clean Markdown converter.
 
 ## Automation (paid / cloud)
 
