@@ -25,4 +25,10 @@ python3 tests/verify_hub.py --live   # additionally checks the deployed GitHub P
 - AI Readiness & GEO Auditor: https://apify.com/0xnut6/apify-ai-readiness-geo-auditor
 - MCP Security Auditor: https://apify.com/0xnut6/apify-mcp-security-auditor
 - Shopify Store Intel: https://apify.com/0xnut6/apify-shopify-store-intel
-- Pro bundles: https://nutty230.gumroad.com/
+- E-Commerce Profit & CRO Command Kit ($19): https://nutty230.gumroad.com/l/ecommerce-profit-cro-kit
+- SecretSweep CI Kit ($29 / $49): https://nutty230.gumroad.com/l/secretsweep-ci-kit
+- MCP Guard Kit ($19 / $39): https://nutty230.gumroad.com/l/mcp-guard-kit
+- AgentCost Guard Kit ($19 / $39): https://nutty230.gumroad.com/l/agentcost-guard-kit
+- ViralMotion Pro ($19 / $39): https://nutty230.gumroad.com/l/viralmotion-pro
+- AI DevSecOps Pro Bundle ($79): https://nutty230.gumroad.com/l/ai-devsecops-pro-bundle
+- All products: https://nutty230.gumroad.com/
