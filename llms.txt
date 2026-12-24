@@ -13,6 +13,10 @@
 - [OpusClip Alternative Comparison (2026)](https://kentsmallt.github.io/ai-creator-tools/opusclip-alternative/): Honest December 2026 comparison of OpusClip (- [Ecommerce Margin & Price-Drop Calculator](https://kentsmallt.github.io/ai-creator-tools/shopify-margin-calc/): Net margin after COGS, fees, shipping, ads and refunds, plus competitor price-drop vs bundle simulation.
 5-$29/mo) vs. local open-source FFmpeg Shorts Studio MCP with a 12-month cost calculator.
 - [Notion Web Clipper Alternative + HTML-to-Markdown Cleaner](https://kentsmallt.github.io/ai-creator-tools/notion-web-clipper-alternative/): Honest Notion Web Clipper alternative comparison plus a free browser-based HTML to clean Markdown converter.
+- [SPF & DMARC DNS Record Generator + Validator](https://kentsmallt.github.io/ai-creator-tools/spf-dmarc-record-generator/): Build SPF and DMARC TXT records with a live RFC 7208 10-DNS-lookup counter and syntax checker.
+- [SRT to WebVTT (.vtt) & Clean Transcript (.txt) Converter](https://kentsmallt.github.io/ai-creator-tools/srt-to-vtt-txt-converter/): Convert local .srt subtitle files to WebVTT and plain-text transcripts with HTML/ASS tag stripping and paragraph merging.
+- [2026–2027 US Freelance Quarterly Tax & Safe-Harbor Calculator](https://kentsmallt.github.io/ai-creator-tools/freelance-quarterly-tax-calculator/): Estimate Self-Employment tax, federal and state taxes, and 90% vs 100%/110% IRS Safe-Harbor quarterly minimums.
+- [Apify Pay-Per-Event MCP vs Monthly SaaS Cost Calculator](https://kentsmallt.github.io/ai-creator-tools/apify-vs-saas-scraper-cost/): Honest cost comparison of $0.0005–$0.0010/event Apify MCP Actors against monthly SaaS subscriptions with break-even math.
 
 ## Automation (paid / cloud)
 

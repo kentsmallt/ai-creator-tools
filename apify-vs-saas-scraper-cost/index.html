@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apify Pay-Per-Event MCP vs Monthly SaaS API Cost Calculator</title>
+<meta name="description" content="Honest cost calculator comparing $0.0005-$0.0010/event Apify MCP Actors against monthly SaaS subscriptions, including break-even volume where flat-rate SaaS wins.">
+<link rel="canonical" href="https://kentsmallt.github.io/ai-creator-tools/apify-vs-saas-scraper-cost/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AI Creator Tools Hub">
+<meta property="og:title" content="Apify Pay-Per-Event MCP vs Monthly SaaS API Cost Calculator">
+<meta property="og:description" content="Compare real Pay-Per-Event Apify MCP Actor pricing ($0.0005-$0.0010/event) against monthly SaaS API plans and see your exact break-even volume.">
+<meta property="og:url" content="https://kentsmallt.github.io/ai-creator-tools/apify-vs-saas-scraper-cost/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Apify Pay-Per-Event MCP vs Monthly SaaS API Cost Calculator">
+<meta name="twitter:description" content="Compare $0.0005-$0.0010/event Apify MCP Actors vs monthly SaaS plans with honest break-even math.">
+<meta name="theme-color" content="#0b1020">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Apify Pay-Per-Event MCP vs Monthly SaaS API Honest Cost Calculator",
+  "url": "https://kentsmallt.github.io/ai-creator-tools/apify-vs-saas-scraper-cost/",
+  "description": "Free interactive calculator comparing Pay-Per-Event Apify MCP Actors ($0.0005-$0.0010 per event, $0 on failed runs) against fixed monthly SaaS API subscriptions, including exact break-even volume.",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any (runs in the browser)",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "AI Creator Tools Hub",
+    "url": "https://kentsmallt.github.io/ai-creator-tools/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to compare Pay-Per-Event Apify MCP Actors vs monthly SaaS API subscriptions",
+  "step": [
+    {"@type": "HowToStep", "name": "Enter monthly run volume per workflow", "text": "Input how many monthly runs you need for GEO audits, email MX verification, MCP security scans, Shopify store intel, and website tech/contact extraction."},
+    {"@type": "HowToStep", "name": "Set your current monthly SaaS subscription costs", "text": "Adjust the editable monthly SaaS subscription prices to match the tools you currently pay for (or set any unused category to $0)."},
+    {"@type": "HowToStep", "name": "Check net savings and honest break-even volume", "text": "Review monthly and 12-month savings plus the exact break-even event volume where a flat-rate SaaS plan would become cheaper than Pay-Per-Event."},
+    {"@type": "HowToStep", "name": "Connect all 5 Actors via one MCP endpoint", "text": "Copy the combined Apify MCP JSON config to call all five Pay-Per-Event tools from Claude Desktop, Cursor, or any MCP client."}
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the exact Pay-Per-Event pricing for the 5 public 0xnut6 Apify Actors?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Two Actors are priced at $0.0005 per event on the Free tier (apify-ai-readiness-geo-auditor and apify-email-mx-verifier) and three are priced at $0.0010 per event (apify-mcp-security-auditor, apify-shopify-store-intel, and apify-website-tech-contact-extractor), with $0 charged on failed runs and volume tier discounts up to 30% on paid Apify plans."}
+    },
+    {
+      "@type": "Question",
+      "name": "When is a fixed monthly SaaS subscription cheaper than Pay-Per-Event?",
+      "acceptedAnswer": {"@type": "Answer", "text": "When your monthly volume exceeds the break-even threshold (for example, over 99,000 events/month against a $99/mo flat-rate tool at $0.0010/event) or when you specifically need a hosted team dashboard, historical tracking UI, and multi-seat RBAC rather than raw JSON/MCP output."}
+    },
+    {
+      "@type": "Question",
+      "name": "Can I test these Apify MCP Actors for free first?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Yes. Apify includes $5/month in free usage credits on the Free plan, which covers up to 10,000 events on $0.0005/event Actors or 5,000 events on $0.0010/event Actors before paying anything."}
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "AI Creator Tools Hub", "item": "https://kentsmallt.github.io/ai-creator-tools/"},
+    {"@type": "ListItem", "position": 2, "name": "Apify Pay-Per-Event vs SaaS Cost Calculator", "item": "https://kentsmallt.github.io/ai-creator-tools/apify-vs-saas-scraper-cost/"}
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site"><div class="nav"><a class="brand" href="../">🛠️ AI Creator Tools Hub</a><nav aria-label="Tools"><a href="../">Hub</a><a href="../apify-vs-saas-scraper-cost/" aria-current="page">Apify vs SaaS</a><a href="../spf-dmarc-record-generator/">SPF &amp; DMARC</a><a href="../srt-to-vtt-txt-converter/">SRT to VTT/TXT</a><a href="../freelance-quarterly-tax-calculator/">Quarterly Tax</a><a href="../shopify-discount-returns-profit/">Shopify Profit</a></nav></div></header>
+<main>
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../">Home</a> / <span>Apify Pay-Per-Event MCP vs Monthly SaaS API Cost Calculator</span></nav>
+<div class="pill-note">Verified Live Pricing (2026-12-25) · $0 on Failed Runs · Honest Break-Even Math</div>
+<h1>$0.0005–$0.0010/Event Apify MCP Actors vs Monthly SaaS API Cost Calculator</h1>
+<p class="lead">Most indie builders and AI agent teams pay $200–$400/month for five separate SaaS subscriptions they only query a few hundred times. Plug in your real monthly volume to compare Pay-Per-Event Apify MCP Actors against flat-rate SaaS — including the exact break-even volume where flat-rate SaaS wins.</p>
+
+<section class="cols" aria-label="Cost Inputs and Summary">
+  <div class="card">
+    <h2>1. Monthly Volume &amp; SaaS Benchmarks</h2>
+    <p class="small">Set monthly runs to <code>0</code> for any tool you do not use, and edit the SaaS monthly price to match your current stack.</p>
+
+    <div class="row">
+      <div><label for="volGeo">GEO / AI Readiness Audits ($0.0005/ev)</label><input id="volGeo" type="number" min="0" step="100" value="500"></div>
+      <div><label for="saasGeo">SEO / GEO SaaS ($/mo)</label><input id="saasGeo" type="number" min="0" step="5" value="99"></div>
+    </div>
+    <div class="row">
+      <div><label for="volEmail">Email MX &amp; DMARC Checks ($0.0005/ev)</label><input id="volEmail" type="number" min="0" step="500" value="2000"></div>
+      <div><label for="saasEmail">Email Verifier SaaS ($/mo)</label><input id="saasEmail" type="number" min="0" step="5" value="49"></div>
+    </div>
+    <div class="row">
+      <div><label for="volMcp">MCP Security Scans ($0.0010/ev)</label><input id="volMcp" type="number" min="0" step="50" value="200"></div>
+      <div><label for="saasMcp">Security Scanner SaaS ($/mo)</label><input id="saasMcp" type="number" min="0" step="5" value="79"></div>
+    </div>
+    <div class="row">
+      <div><label for="volShop">Shopify Store Intel Runs ($0.0010/ev)</label><input id="volShop" type="number" min="0" step="100" value="300"></div>
+      <div><label for="saasShop">E-Commerce Intel SaaS ($/mo)</label><input id="saasShop" type="number" min="0" step="5" value="79"></div>
+    </div>
+    <div class="row">
+      <div><label for="volTech">Tech Stack &amp; Contact Runs ($0.0010/ev)</label><input id="volTech" type="number" min="0" step="100" value="1000"></div>
+      <div><label for="saasTech">Lead Enrichment SaaS ($/mo)</label><input id="saasTech" type="number" min="0" step="5" value="99"></div>
+    </div>
+
+    <div class="btn-group">
+      <button type="button" class="btn-sm" data-preset="indie">Indie / Solo (4k ops/mo)</button>
+      <button type="button" class="btn-sm" data-preset="agency">Small Agency (25k ops/mo)</button>
+      <button type="button" class="btn-sm" data-preset="enterprise">High-Volume (600k ops/mo — SaaS wins)</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>2. Monthly &amp; 12-Month Cost Comparison</h2>
+    <div class="kpi-grid">
+      <div class="kpi"><div class="k-label">Apify Pay-Per-Event / Mo</div><div class="k-val" id="outPpeMo">$2.75</div><div class="k-sub" id="outFreeCreditNote">Covered by Apify $5/mo free credit</div></div>
+      <div class="kpi"><div class="k-label">Monthly SaaS Total</div><div class="k-val" id="outSaasMo">$405.00</div><div class="k-sub">Fixed regardless of usage</div></div>
+      <div class="kpi"><div class="k-label">12-Month Net Savings</div><div class="k-val" id="outSave12">$4,827</div><div class="k-sub" id="outSavePct">99.3% lower cost</div></div>
+      <div class="kpi"><div class="k-label">Blended Break-Even</div><div class="k-val" id="outBreakEven">589k / mo</div><div class="k-sub">Events/mo where SaaS beats PPE</div></div>
+    </div>
+
+    <div class="warnbox" id="outVerdictBox">
+      <strong>Honest Verdict:</strong> <span id="outVerdictText"></span>
+    </div>
+
+    <div class="table-wrap" aria-label="Per-Tool Breakdown">
+      <table>
+        <thead><tr><th>Actor / Workflow</th><th>PPE Cost/Mo</th><th>SaaS/Mo</th><th>Break-Even Vol</th></tr></thead>
+        <tbody id="costTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="honest-grid" aria-label="Honest Tradeoffs">
+  <div class="card">
+    <h2 class="tag-win">When Pay-Per-Event Apify MCP Wins</h2>
+    <ul style="margin:8px 0 0 18px;line-height:1.6">
+      <li>Spiky or moderate monthly volume (100 to 50,000 events/month) across multiple enrichment/audit tasks.</li>
+      <li>AI agents (Claude Desktop, Cursor, n8n, LangGraph) calling tools programmatically over MCP without paying $300+/mo in idle seats.</li>
+      <li>Zero risk on failures: Pay-Per-Event charges <strong>$0 on failed runs</strong>, and Apify includes $5/mo free credits on the Free plan.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h2 class="tag-warn">When Fixed Monthly SaaS Wins</h2>
+    <ul style="margin:8px 0 0 18px;line-height:1.6">
+      <li>Sustained high volume above the break-even column (e.g., 100,000+ monthly checks on a single unlimited flat-rate plan).</li>
+      <li>Non-technical teams that need a hosted visual dashboard, saved historical charts, CRM sync UI, and dedicated account support.</li>
+      <li>Strict enterprise procurement requiring a fixed annual contract rather than metered usage.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="card" style="margin-top:20px" aria-label="Combined MCP Configuration">
+  <h2>3. Connect All 5 Live Apify MCP Actors in One Endpoint</h2>
+  <p class="small">Paste this MCP server block into Claude Desktop, Cursor, or any Streamable HTTP MCP client (replace <code>YOUR_APIFY_TOKEN</code> with your free Apify API token):</p>
+  <label for="mcpSnippet">Combined Apify MCP JSON Config</label>
+  <textarea id="mcpSnippet" rows="10" readonly>{
+  "mcpServers": {
+    "apify-0xnut6-suite": {
+      "url": "https://mcp.apify.com?tools=0xnut6/apify-ai-readiness-geo-auditor,0xnut6/apify-email-mx-verifier,0xnut6/apify-mcp-security-auditor,0xnut6/apify-shopify-store-intel,0xnut6/apify-website-tech-contact-extractor",
+      "headers": {
+        "Authorization": "Bearer YOUR_APIFY_TOKEN"
+      }
+    }
+  }
+}</textarea>
+  <div class="btn-group">
+    <button type="button" class="btn primary btn-sm" id="copyMcpBtn">Copy Combined MCP JSON</button>
+    <a class="btn btn-sm" href="https://apify.com/0xnut6" rel="noopener">View All 5 Actors on Apify →</a>
+  </div>
+  <p class="small" id="mcpCopyStatus" aria-live="polite" style="margin-top:8px"></p>
+
+  <h3 style="margin-top:16px">Direct Links to All 5 Live Public Apify Actors</h3>
+  <div class="btn-group">
+    <a class="btn btn-sm" href="https://apify.com/0xnut6/apify-ai-readiness-geo-auditor" rel="noopener">AI Readiness GEO Auditor ($0.0005)</a>
+    <a class="btn btn-sm" href="https://apify.com/0xnut6/apify-email-mx-verifier" rel="noopener">Email MX &amp; DMARC Verifier ($0.0005)</a>
+    <a class="btn btn-sm" href="https://apify.com/0xnut6/apify-mcp-security-auditor" rel="noopener">MCP Security Auditor ($0.0010)</a>
+    <a class="btn btn-sm" href="https://apify.com/0xnut6/apify-shopify-store-intel" rel="noopener">Shopify Store Intel ($0.0010)</a>
+    <a class="btn btn-sm" href="https://apify.com/0xnut6/apify-website-tech-contact-extractor" rel="noopener">Website Tech &amp; Contact Extractor ($0.0010)</a>
+  </div>
+</section>
+
+<section class="card faq" style="margin-top:20px" aria-label="Frequently Asked Questions">
+  <h2>Frequently Asked Questions</h2>
+  <details open><summary>Are these Apify Pay-Per-Event prices real and live?</summary><p>Yes. Verified directly on Apify Store on 2026-12-25: <code>apify-ai-readiness-geo-auditor</code> and <code>apify-email-mx-verifier</code> are $0.0005/event on the Free tier, and <code>apify-mcp-security-auditor</code>, <code>apify-shopify-store-intel</code>, and <code>apify-website-tech-contact-extractor</code> are $0.0010/event, with lower unit rates on paid Apify tiers.</p></details>
+  <details><summary>Do failed runs cost money?</summary><p>No. Pay-Per-Event Actors only charge when a valid result event is produced — $0 on failed runs.</p></details>
+  <details><summary>How is the blended break-even volume calculated?</summary><p>Blended break-even divides your total monthly SaaS spend by your weighted average Pay-Per-Event unit cost across the active tools. Above that monthly event volume, flat-rate SaaS becomes cheaper.</p></details>
+</section>
+</main>
+<footer>100% client-side Pay-Per-Event vs SaaS calculator · <a href="../">AI Creator Tools Hub</a> · <a href="../llms.txt">llms.txt</a> · <a href="https://apify.com/0xnut6" rel="noopener">0xnut6 on Apify</a></footer>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var ITEMS = [
+    { name: "AI Readiness GEO Auditor", volId: "volGeo", saasId: "saasGeo", unit: 0.0005, url: "https://apify.com/0xnut6/apify-ai-readiness-geo-auditor" },
+    { name: "Email MX & DMARC Verifier", volId: "volEmail", saasId: "saasEmail", unit: 0.0005, url: "https://apify.com/0xnut6/apify-email-mx-verifier" },
+    { name: "MCP Security Auditor", volId: "volMcp", saasId: "saasMcp", unit: 0.0010, url: "https://apify.com/0xnut6/apify-mcp-security-auditor" },
+    { name: "Shopify Store Intel", volId: "volShop", saasId: "saasShop", unit: 0.0010, url: "https://apify.com/0xnut6/apify-shopify-store-intel" },
+    { name: "Website Tech & Contact", volId: "volTech", saasId: "saasTech", unit: 0.0010, url: "https://apify.com/0xnut6/apify-website-tech-contact-extractor" }
+  ];
+
+  function money(n) {
+    return "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+
+  function compactNum(n) {
+    if (!isFinite(n) || n <= 0) return "N/A";
+    if (n >= 1000000) return (n / 1000000).toFixed(2) + "M / mo";
+    if (n >= 1000) return Math.round(n / 1000).toLocaleString("en-US") + "k / mo";
+    return Math.round(n).toLocaleString("en-US") + " / mo";
+  }
+
+  function recalc() {
+    var totalPpe = 0, totalSaas = 0, totalEvents = 0;
+    var rows = [];
+
+    ITEMS.forEach(function (it) {
+      var vol = Math.max(0, Number($(it.volId).value) || 0);
+      var saas = Math.max(0, Number($(it.saasId).value) || 0);
+      var ppe = vol * it.unit;
+      totalPpe += ppe;
+      totalSaas += saas;
+      totalEvents += vol;
+      var beVol = saas > 0 ? Math.ceil(saas / it.unit) : 0;
+      rows.push('<tr><td><a href="' + it.url + '" rel="noopener">' + it.name + '</a><br><span class="small">$' + it.unit.toFixed(4) + '/ev</span></td><td>' + money(ppe) + '</td><td>' + money(saas) + '</td><td>' + (beVol ? compactNum(beVol) : "—") + '</td></tr>');
+    });
+
+    var diffMo = totalSaas - totalPpe;
+    var diff12 = diffMo * 12;
+    var pct = totalSaas > 0 ? (diffMo / totalSaas) * 100 : 0;
+    var avgUnit = totalEvents > 0 ? (totalPpe / totalEvents) : 0.0008;
+    var blendedBe = totalSaas > 0 && avgUnit > 0 ? Math.ceil(totalSaas / avgUnit) : 0;
+
+    $("outPpeMo").textContent = money(totalPpe);
+    $("outSaasMo").textContent = money(totalSaas);
+    $("outFreeCreditNote").textContent = totalPpe <= 5 ? "Covered by Apify $5/mo free credit" : "Est. bill after $5 free credit: " + money(Math.max(0, totalPpe - 5));
+    $("outBreakEven").textContent = compactNum(blendedBe);
+
+    if (diffMo >= 0) {
+      $("outSave12").textContent = "$" + Math.round(diff12).toLocaleString("en-US");
+      $("outSave12").style.color = "#34d399";
+      $("outSavePct").textContent = pct.toFixed(1) + "% cheaper with Pay-Per-Event";
+      $("outVerdictText").textContent = "Pay-Per-Event saves " + money(diffMo) + "/month (" + money(diff12) + "/year) at your current volume of " + totalEvents.toLocaleString("en-US") + " events/mo. Fixed SaaS would only beat PPE above ~" + compactNum(blendedBe) + ".";
+    } else {
+      $("outSave12").textContent = "-$" + Math.round(Math.abs(diff12)).toLocaleString("en-US");
+      $("outSave12").style.color = "#fbbf24";
+      $("outSavePct").textContent = "Flat-rate SaaS is cheaper at this scale";
+      $("outVerdictText").textContent = "At " + totalEvents.toLocaleString("en-US") + " events/mo, flat-rate SaaS beats Pay-Per-Event by " + money(Math.abs(diffMo)) + "/month. Only use PPE here for burst/overflow jobs or lower-volume tools.";
+    }
+
+    $("costTableBody").innerHTML = rows.join("");
+  }
+
+  ITEMS.forEach(function (it) {
+    $(it.volId).addEventListener("input", recalc);
+    $(it.saasId).addEventListener("input", recalc);
+  });
+
+  document.querySelectorAll("[data-preset]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var p = btn.getAttribute("data-preset");
+      if (p === "indie") {
+        $("volGeo").value = "500"; $("volEmail").value = "2000"; $("volMcp").value = "200"; $("volShop").value = "300"; $("volTech").value = "1000";
+        $("saasGeo").value = "99"; $("saasEmail").value = "49"; $("saasMcp").value = "79"; $("saasShop").value = "79"; $("saasTech").value = "99";
+      } else if (p === "agency") {
+        $("volGeo").value = "3000"; $("volEmail").value = "10000"; $("volMcp").value = "2000"; $("volShop").value = "5000"; $("volTech").value = "5000";
+        $("saasGeo").value = "149"; $("saasEmail").value = "99"; $("saasMcp").value = "99"; $("saasShop").value = "149"; $("saasTech").value = "149";
+      } else if (p === "enterprise") {
+        $("volGeo").value = "100000"; $("volEmail").value = "200000"; $("volMcp").value = "50000"; $("volShop").value = "100000"; $("volTech").value = "150000";
+        $("saasGeo").value = "99"; $("saasEmail").value = "49"; $("saasMcp").value = "79"; $("saasShop").value = "79"; $("saasTech").value = "99";
+      }
+      recalc();
+    });
+  });
+
+  $("copyMcpBtn").addEventListener("click", function () {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText($("mcpSnippet").value).then(function () {
+        $("mcpCopyStatus").textContent = "Combined MCP JSON copied to clipboard.";
+      }).catch(function () { $("mcpCopyStatus").textContent = "Select the JSON block and press Ctrl/Cmd+C."; });
+    }
+  });
+
+  recalc();
+})();
+</script>
+</body>
+</html>

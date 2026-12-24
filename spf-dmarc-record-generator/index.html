@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SPF &amp; DMARC DNS Record Generator + Live Syntax Validator (Free)</title>
+<meta name="description" content="Free browser-based SPF and DMARC DNS record generator with live RFC 7208 10-lookup counter and syntax validator. Build and debug email authentication TXT records locally.">
+<link rel="canonical" href="https://kentsmallt.github.io/ai-creator-tools/spf-dmarc-record-generator/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AI Creator Tools Hub">
+<meta property="og:title" content="SPF &amp; DMARC DNS Record Generator + Live Syntax Validator (Free)">
+<meta property="og:description" content="Generate valid SPF and DMARC TXT records, monitor the RFC 7208 10-DNS-lookup limit, and validate existing DNS records locally in your browser.">
+<meta property="og:url" content="https://kentsmallt.github.io/ai-creator-tools/spf-dmarc-record-generator/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="SPF &amp; DMARC DNS Record Generator + Live Syntax Validator (Free)">
+<meta name="twitter:description" content="Build SPF &amp; DMARC TXT records with a live 10-DNS-lookup counter and syntax checker. 100% client-side.">
+<meta name="theme-color" content="#0b1020">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "SPF & DMARC DNS Record Generator and Live Syntax Validator",
+  "url": "https://kentsmallt.github.io/ai-creator-tools/spf-dmarc-record-generator/",
+  "description": "Free client-side SPF and DMARC TXT record builder with an RFC 7208 10-DNS-lookup counter and live syntax validator for outbound email deliverability.",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any (runs in the browser)",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "AI Creator Tools Hub",
+    "url": "https://kentsmallt.github.io/ai-creator-tools/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to generate and validate SPF and DMARC DNS TXT records",
+  "step": [
+    {"@type": "HowToStep", "name": "Select authorized email senders", "text": "Check the providers that send mail for your domain (such as Google Workspace, Microsoft 365, SendGrid, Mailgun, Amazon SES, or Postmark) and add any custom include domains or IPv4/IPv6 ranges."},
+    {"@type": "HowToStep", "name": "Check the RFC 7208 10-DNS-lookup limit", "text": "Verify the live DNS lookup counter stays at or below 10 lookups so receiving servers do not return an SPF PermError."},
+    {"@type": "HowToStep", "name": "Configure your DMARC policy", "text": "Choose p=none for initial monitoring, then tighten to p=quarantine or p=reject with an aggregate report rua= mailbox."},
+    {"@type": "HowToStep", "name": "Validate and publish TXT records", "text": "Copy the generated TXT records into your DNS provider, or paste an existing SPF/DMARC record into the live validator to catch syntax errors before publishing."}
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why does SPF fail if it exceeds 10 DNS lookups?",
+      "acceptedAnswer": {"@type": "Answer", "text": "RFC 7208 limits SPF evaluation to 10 DNS-querying mechanisms (include, a, mx, ptr, exists, and redirect) including nested includes. Exceeding 10 lookups triggers a PermError, which hurts inbox placement and causes DMARC SPF alignment to fail."}
+    },
+    {
+      "@type": "Question",
+      "name": "Should I use ~all (SoftFail) or -all (HardFail) in my SPF record?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Start with ~all (SoftFail) while auditing all third-party senders with DMARC p=none reports. Once every legitimate sending service is confirmed, switch to -all (HardFail) alongside p=quarantine or p=reject for stronger spoofing protection."}
+    },
+    {
+      "@type": "Question",
+      "name": "Is my domain or DNS record sent to any server?",
+      "acceptedAnswer": {"@type": "Answer", "text": "No. Record generation, lookup counting, and syntax validation run 100% locally in your browser with zero external requests."}
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "AI Creator Tools Hub", "item": "https://kentsmallt.github.io/ai-creator-tools/"},
+    {"@type": "ListItem", "position": 2, "name": "SPF & DMARC Record Generator", "item": "https://kentsmallt.github.io/ai-creator-tools/spf-dmarc-record-generator/"}
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site"><div class="nav"><a class="brand" href="../">🛠️ AI Creator Tools Hub</a><nav aria-label="Tools"><a href="../">Hub</a><a href="../spf-dmarc-record-generator/" aria-current="page">SPF &amp; DMARC</a><a href="../srt-to-vtt-txt-converter/">SRT to VTT/TXT</a><a href="../freelance-quarterly-tax-calculator/">Quarterly Tax</a><a href="../apify-vs-saas-scraper-cost/">Apify vs SaaS</a><a href="../shopify-discount-returns-profit/">Shopify Profit</a></nav></div></header>
+<main>
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../">Home</a> / <span>SPF &amp; DMARC DNS Record Generator</span></nav>
+<div class="pill-note">100% Client-Side · RFC 7208 &amp; RFC 7489 · Zero Data Leaves Your Browser</div>
+<h1>SPF &amp; DMARC DNS Record Generator + Live Syntax Validator</h1>
+<p class="lead">Build clean SPF and DMARC TXT records for Google Workspace, Microsoft 365, and transactional mailers, monitor the 10-DNS-lookup cap in real time, and lint existing DNS strings for syntax bugs.</p>
+
+<section class="cols" aria-label="SPF and DMARC Builders">
+  <div class="card">
+    <h2>1. SPF Record Builder (TXT @)</h2>
+    <label for="spfDomain">Sending Domain (for DNS instructions)</label>
+    <input id="spfDomain" type="text" value="example.com" placeholder="yourdomain.com">
+
+    <p class="small" style="margin-top:12px"><strong>Common Email Providers (check all that send for your domain):</strong></p>
+    <div class="btn-group" id="providerChecks" style="flex-direction:column;align-items:flex-start;gap:6px">
+      <label style="display:flex;align-items:center;gap:8px;margin:0;font-weight:500"><input type="checkbox" class="spf-prov" value="_spf.google.com" data-nested="3" checked style="width:auto"> Google Workspace (<code>include:_spf.google.com</code> · ~3 nested lookups)</label>
+      <label style="display:flex;align-items:center;gap:8px;margin:0;font-weight:500"><input type="checkbox" class="spf-prov" value="spf.protection.outlook.com" data-nested="2" style="width:auto"> Microsoft 365 (<code>include:spf.protection.outlook.com</code> · ~2 nested lookups)</label>
+      <label style="display:flex;align-items:center;gap:8px;margin:0;font-weight:500"><input type="checkbox" class="spf-prov" value="sendgrid.net" data-nested="1" checked style="width:auto"> SendGrid (<code>include:sendgrid.net</code> · ~1 lookup)</label>
+      <label style="display:flex;align-items:center;gap:8px;margin:0;font-weight:500"><input type="checkbox" class="spf-prov" value="mailgun.org" data-nested="2" style="width:auto"> Mailgun (<code>include:mailgun.org</code> · ~2 nested lookups)</label>
+      <label style="display:flex;align-items:center;gap:8px;margin:0;font-weight:500"><input type="checkbox" class="spf-prov" value="amazonses.com" data-nested="1" style="width:auto"> Amazon SES (<code>include:amazonses.com</code> · ~1 lookup)</label>
+      <label style="display:flex;align-items:center;gap:8px;margin:0;font-weight:500"><input type="checkbox" class="spf-prov" value="spf.mtasv.net" data-nested="1" style="width:auto"> Postmark (<code>include:spf.mtasv.net</code> · ~1 lookup)</label>
+    </div>
+
+    <div class="row" style="margin-top:12px">
+      <div><label for="customIncludes">Custom <code>include:</code> domains (comma-separated)</label><input id="customIncludes" type="text" placeholder="spf.brevo.com, servers.mcsv.net"></div>
+      <div><label for="spfQualifier">Enforcement Qualifier</label>
+        <select id="spfQualifier">
+          <option value="~all" selected>~all (SoftFail — safest rollout)</option>
+          <option value="-all">-all (HardFail — strict reject)</option>
+          <option value="?all">?all (Neutral — testing only)</option>
+        </select>
+      </div>
+    </div>
+    <div class="row">
+      <div><label for="customIp4">Authorized IPv4 (<code>ip4:</code>, comma-separated)</label><input id="customIp4" type="text" placeholder="192.0.2.10, 198.51.100.0/24"></div>
+      <div><label for="customIp6">Authorized IPv6 (<code>ip6:</code>, comma-separated)</label><input id="customIp6" type="text" placeholder="2001:db8::/32"></div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi"><div class="k-label">Direct DNS Lookups</div><div class="k-val" id="spfDirectLookups">2 / 10</div><div class="k-sub">RFC 7208 hard limit: 10</div></div>
+      <div class="kpi"><div class="k-label">Est. Nested Lookups</div><div class="k-val" id="spfNestedLookups">4 / 10</div><div class="k-sub" id="spfLookupBadge">Safe (within 10-lookup cap)</div></div>
+    </div>
+
+    <label for="spfOutput">Generated SPF TXT Value (Host: <code id="spfHostLabel">@</code>)</label>
+    <textarea id="spfOutput" rows="3" readonly></textarea>
+    <div class="btn-group">
+      <button type="button" class="btn primary btn-sm" id="copySpfBtn">Copy SPF TXT Record</button>
+      <button type="button" class="btn btn-sm" id="sendSpfToValBtn">Test in Validator ↓</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>2. DMARC Record Builder (TXT _dmarc)</h2>
+    <div class="row">
+      <div>
+        <label for="dmarcPolicy">Primary Policy (<code>p=</code>)</label>
+        <select id="dmarcPolicy">
+          <option value="none">p=none (Monitor only — start here)</option>
+          <option value="quarantine" selected>p=quarantine (Send failures to spam)</option>
+          <option value="reject">p=reject (Block unauthenticated mail)</option>
+        </select>
+      </div>
+      <div>
+        <label for="dmarcSubPolicy">Subdomain Policy (<code>sp=</code>)</label>
+        <select id="dmarcSubPolicy">
+          <option value="" selected>Inherit primary p=</option>
+          <option value="none">sp=none</option>
+          <option value="quarantine">sp=quarantine</option>
+          <option value="reject">sp=reject</option>
+        </select>
+      </div>
+    </div>
+    <div class="row">
+      <div><label for="dmarcPct">Percentage Applied (<code>pct=</code> 1–100)</label><input id="dmarcPct" type="number" min="1" max="100" value="100"></div>
+      <div>
+        <label for="dmarcAdkim">DKIM Alignment (<code>adkim=</code>)</label>
+        <select id="dmarcAdkim">
+          <option value="r" selected>r (Relaxed — allows subdomains)</option>
+          <option value="s">s (Strict — exact domain match)</option>
+        </select>
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label for="dmarcAspf">SPF Alignment (<code>aspf=</code>)</label>
+        <select id="dmarcAspf">
+          <option value="r" selected>r (Relaxed — allows subdomains)</option>
+          <option value="s">s (Strict — exact domain match)</option>
+        </select>
+      </div>
+      <div><label for="dmarcRua">Aggregate Report Email (<code>rua=</code>)</label><input id="dmarcRua" type="email" value="dmarc@example.com" placeholder="dmarc@yourdomain.com"></div>
+    </div>
+    <label for="dmarcRuf">Forensic Report Email (<code>ruf=</code>, optional)</label>
+    <input id="dmarcRuf" type="email" placeholder="forensics@yourdomain.com">
+
+    <label for="dmarcOutput" style="margin-top:12px">Generated DMARC TXT Value (Host: <code id="dmarcHostLabel">_dmarc.example.com</code>)</label>
+    <textarea id="dmarcOutput" rows="3" readonly></textarea>
+    <div class="btn-group">
+      <button type="button" class="btn primary btn-sm" id="copyDmarcBtn">Copy DMARC TXT Record</button>
+      <button type="button" class="btn btn-sm" id="sendDmarcToValBtn">Test in Validator ↓</button>
+    </div>
+    <p class="small" id="copyStatus" aria-live="polite" style="margin-top:8px"></p>
+  </div>
+</section>
+
+<section class="card" style="margin-top:20px" aria-label="Live SPF and DMARC Syntax Validator">
+  <h2>3. Paste &amp; Validate Existing SPF or DMARC Record</h2>
+  <p class="small">Paste any TXT record below to check for missing version tags, duplicate <code>all</code> mechanisms, invalid <code>p=</code> or <code>pct=</code> values, deprecated <code>ptr</code> usage, or RFC 7208 10-lookup overflow.</p>
+  <label for="valInput">TXT Record to Validate</label>
+  <textarea id="valInput" rows="3" placeholder="v=spf1 include:_spf.google.com include:sendgrid.net ~all">v=spf1 include:_spf.google.com include:sendgrid.net ~all</textarea>
+  <div class="btn-group">
+    <button type="button" class="btn primary btn-sm" id="runValBtn">Validate Record</button>
+    <button type="button" class="btn btn-sm" id="sampleBadSpfBtn">Load Broken SPF (&gt;10 lookups + double all)</button>
+    <button type="button" class="btn btn-sm" id="sampleBadDmarcBtn">Load Broken DMARC (bad p= &amp; missing mailto:)</button>
+    <button type="button" class="btn btn-sm" id="sampleGoodDmarcBtn">Load Valid DMARC</button>
+  </div>
+  <div class="kpi-grid" style="margin-top:14px">
+    <div class="kpi"><div class="k-label">Detected Type</div><div class="k-val" id="valType">SPF</div><div class="k-sub" id="valStatusSub">Checking syntax...</div></div>
+    <div class="kpi"><div class="k-label">Status</div><div class="k-val" id="valStatus">PASS</div><div class="k-sub" id="valCountSub">0 errors, 0 warnings</div></div>
+    <div class="kpi"><div class="k-label">DNS Lookups Found</div><div class="k-val" id="valLookups">2</div><div class="k-sub">Limit: 10 (SPF only)</div></div>
+  </div>
+  <ul id="valFindings" style="margin:10px 0 0 18px;line-height:1.6"></ul>
+</section>
+
+<section class="card" style="margin-top:20px" aria-label="Bulk Verification CTA">
+  <h2>Need to Verify Cold Email Lists &amp; Live Domain MX/SPF/DMARC Records at Scale?</h2>
+  <p>This browser tool builds and lints DNS syntax locally. When you need live DNS MX/SPF/DMARC lookups, disposable-domain filtering, and typo detection across thousands of B2B leads, run our Pay-Per-Event Apify Actor at <strong>$0.0005 per email</strong> ($0 on failed runs).</p>
+  <div class="btn-group">
+    <a class="btn primary" href="https://apify.com/0xnut6/apify-email-mx-verifier" rel="noopener">Run Email MX &amp; DMARC Verifier ($0.0005/email) →</a>
+    <a class="btn" href="https://apify.com/0xnut6" rel="noopener">Explore All 5 Public Apify Actors →</a>
+    <a class="btn" href="https://nutty230.gumroad.com/" rel="noopener">Browse Pro Kits on Gumroad →</a>
+  </div>
+</section>
+
+<section class="card faq" style="margin-top:20px" aria-label="Frequently Asked Questions">
+  <h2>Frequently Asked Questions</h2>
+  <details open><summary>Why does SPF fail if it exceeds 10 DNS lookups?</summary><p>RFC 7208 caps SPF evaluation at 10 DNS-querying mechanisms (<code>include</code>, <code>a</code>, <code>mx</code>, <code>ptr</code>, <code>exists</code>, <code>redirect</code>), including nested includes inside vendor records. Going over 10 returns a PermError and hurts inbox placement.</p></details>
+  <details><summary>Can I publish two separate SPF TXT records on the same domain?</summary><p>No. Publishing more than one <code>v=spf1</code> TXT record on the same hostname invalidates both records under RFC 7208. Always combine all authorized senders into a single TXT string.</p></details>
+  <details><summary>What is the safest DMARC rollout order?</summary><p>Start with <code>p=none; rua=mailto:dmarc@yourdomain.com</code> for 2–4 weeks to verify every legitimate mailer passes DKIM or SPF alignment, then step up to <code>p=quarantine; pct=25</code>, <code>p=quarantine; pct=100</code>, and finally <code>p=reject</code>.</p></details>
+</section>
+</main>
+<footer>100% client-side DNS record generator and validator · <a href="../">AI Creator Tools Hub</a> · <a href="../llms.txt">llms.txt</a> · <a href="https://nutty230.gumroad.com/?utm_source=ai-creator-tools&amp;utm_medium=spf-dmarc" rel="noopener">Pro Kits on Gumroad</a></footer>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+
+  function buildSpf() {
+    var domain = ($("spfDomain").value || "example.com").trim();
+    $("spfHostLabel").textContent = domain ? "@ (" + domain + ")" : "@";
+    $("dmarcHostLabel").textContent = "_dmarc." + (domain || "example.com");
+
+    var parts = ["v=spf1"];
+    var direct = 0;
+    var nested = 0;
+
+    document.querySelectorAll(".spf-prov").forEach(function (cb) {
+      if (cb.checked) {
+        parts.push("include:" + cb.value);
+        direct += 1;
+        nested += parseInt(cb.getAttribute("data-nested") || "1", 10);
+      }
+    });
+
+    var customInc = ($("customIncludes").value || "").split(/[,\s]+/).map(function (s) { return s.trim(); }).filter(Boolean);
+    customInc.forEach(function (d) {
+      var clean = d.replace(/^include:/i, "");
+      if (clean) {
+        parts.push("include:" + clean);
+        direct += 1;
+        nested += 1;
+      }
+    });
+
+    var ip4s = ($("customIp4").value || "").split(/[,\s]+/).map(function (s) { return s.trim(); }).filter(Boolean);
+    ip4s.forEach(function (ip) { parts.push("ip4:" + ip.replace(/^ip4:/i, "")); });
+
+    var ip6s = ($("customIp6").value || "").split(/[,\s]+/).map(function (s) { return s.trim(); }).filter(Boolean);
+    ip6s.forEach(function (ip) { parts.push("ip6:" + ip.replace(/^ip6:/i, "")); });
+
+    parts.push($("spfQualifier").value);
+    var rec = parts.join(" ");
+    $("spfOutput").value = rec;
+    $("spfDirectLookups").textContent = direct + " / 10";
+    $("spfNestedLookups").textContent = nested + " / 10";
+
+    var badge = $("spfLookupBadge");
+    if (direct > 10 || nested > 10) {
+      badge.innerHTML = '<span class="tag-warn">OVER LIMIT (&gt;10 DNS lookups — PermError risk!)</span>';
+      $("spfNestedLookups").style.color = "#f87171";
+    } else if (nested >= 8) {
+      badge.innerHTML = '<span class="tag-warn">Tight headroom (' + nested + '/10 est.)</span>';
+      $("spfNestedLookups").style.color = "#fbbf24";
+    } else {
+      badge.innerHTML = '<span class="tag-win">Safe (within RFC 7208 10-lookup cap)</span>';
+      $("spfNestedLookups").style.color = "";
+    }
+  }
+
+  function buildDmarc() {
+    var p = $("dmarcPolicy").value;
+    var sp = $("dmarcSubPolicy").value;
+    var pct = Math.min(100, Math.max(1, parseInt($("dmarcPct").value || "100", 10) || 100));
+    var adkim = $("dmarcAdkim").value;
+    var aspf = $("dmarcAspf").value;
+    var rua = ($("dmarcRua").value || "").trim();
+    var ruf = ($("dmarcRuf").value || "").trim();
+
+    var tags = ["v=DMARC1", "p=" + p];
+    if (sp) tags.push("sp=" + sp);
+    if (pct !== 100) tags.push("pct=" + pct);
+    tags.push("adkim=" + adkim);
+    tags.push("aspf=" + aspf);
+    if (rua) tags.push("rua=" + (rua.indexOf("mailto:") === 0 ? rua : "mailto:" + rua));
+    if (ruf) tags.push("ruf=" + (ruf.indexOf("mailto:") === 0 ? ruf : "mailto:" + ruf));
+    $("dmarcOutput").value = tags.join("; ") + ";";
+  }
+
+  function validateRecord() {
+    var raw = ($("valInput").value || "").trim().replace(/^"+|"+$/g, "");
+    var findings = [];
+    var errors = 0;
+    var warnings = 0;
+    var lookups = 0;
+    var type = "Unknown";
+
+    if (!raw) {
+      findings.push({ level: "ERROR", text: "Input is empty. Paste an SPF (v=spf1 ...) or DMARC (v=DMARC1; ...) TXT record." });
+      errors++;
+    } else if (/^v=spf1(\s|$)/i.test(raw) || raw.indexOf("include:") !== -1 || /[~?+\-]all\b/i.test(raw)) {
+      type = "SPF";
+      if (!/^v=spf1(\s|$)/i.test(raw)) {
+        findings.push({ level: "ERROR", text: "Missing or misplaced version tag: SPF records must start with exactly 'v=spf1'." });
+        errors++;
+      } else {
+        findings.push({ level: "OK", text: "Starts with valid 'v=spf1' version tag." });
+      }
+      var tokens = raw.split(/\s+/).filter(Boolean);
+      var allCount = 0;
+      tokens.slice(1).forEach(function (tok) {
+        var low = tok.toLowerCase();
+        var mech = low.replace(/^[+~?\-]/, "");
+        if (mech === "all") allCount++;
+        if (mech.indexOf("include:") === 0 || mech === "a" || mech.indexOf("a:") === 0 || mech.indexOf("a/") === 0 ||
+            mech === "mx" || mech.indexOf("mx:") === 0 || mech.indexOf("mx/") === 0 ||
+            mech.indexOf("exists:") === 0 || mech.indexOf("redirect=") === 0) {
+          lookups++;
+        }
+        if (mech === "ptr" || mech.indexOf("ptr:") === 0) {
+          lookups++;
+          findings.push({ level: "WARN", text: "Deprecated 'ptr' mechanism found (" + tok + "). RFC 7208 recommends avoiding ptr." });
+          warnings++;
+        }
+        if (mech.indexOf("ip4:") === 0 && !/^ip4:(\d{1,3}\.){3}\d{1,3}(\/\d{1,2})?$/.test(mech)) {
+          findings.push({ level: "ERROR", text: "Malformed IPv4 mechanism: " + tok });
+          errors++;
+        }
+        if (mech === "include:" || mech === "ip4:" || mech === "ip6:") {
+          findings.push({ level: "ERROR", text: "Empty mechanism value: " + tok });
+          errors++;
+        }
+      });
+      if (allCount === 0 && raw.toLowerCase().indexOf("redirect=") === -1) {
+        findings.push({ level: "WARN", text: "No 'all' mechanism (e.g., ~all or -all) and no 'redirect=' modifier found." });
+        warnings++;
+      } else if (allCount > 1) {
+        findings.push({ level: "ERROR", text: "Multiple 'all' mechanisms detected (" + allCount + "). Keep only one at the end of the record." });
+        errors++;
+      } else if (allCount === 1 && !/[+~?\-]all$/i.test(tokens[tokens.length - 1])) {
+        findings.push({ level: "WARN", text: "The 'all' mechanism should be the last token; mechanisms after it are ignored." });
+        warnings++;
+      }
+      if (raw.indexOf("+all") !== -1) {
+        findings.push({ level: "ERROR", text: "'+all' allows ANY server on the internet to spoof your domain. Change to '~all' or '-all'." });
+        errors++;
+      }
+      if (lookups > 10) {
+        findings.push({ level: "ERROR", text: "Exceeds RFC 7208 10-DNS-lookup limit (" + lookups + " direct lookups found). Receivers will return PermError." });
+        errors++;
+      } else {
+        findings.push({ level: "OK", text: "Direct DNS lookup count is " + lookups + " / 10 (within RFC 7208 limit)." });
+      }
+      if (raw.length > 255) {
+        findings.push({ level: "WARN", text: "Record exceeds 255 characters (" + raw.length + "). Split into multiple quoted strings in DNS." });
+        warnings++;
+      }
+    } else if (/^v=DMARC1\s*;/i.test(raw) || raw.toLowerCase().indexOf("p=") !== -1) {
+      type = "DMARC";
+      if (!/^v=DMARC1\s*;/i.test(raw)) {
+        findings.push({ level: "ERROR", text: "DMARC record must start with 'v=DMARC1;' as the first tag." });
+        errors++;
+      } else {
+        findings.push({ level: "OK", text: "Starts with valid 'v=DMARC1;' tag." });
+      }
+      var tagMap = {};
+      raw.split(";").map(function (s) { return s.trim(); }).filter(Boolean).forEach(function (pair) {
+        var eq = pair.indexOf("=");
+        if (eq === -1) {
+          findings.push({ level: "ERROR", text: "Malformed tag (missing '='): " + pair });
+          errors++;
+        } else {
+          tagMap[pair.slice(0, eq).trim().toLowerCase()] = pair.slice(eq + 1).trim();
+        }
+      });
+      if (!tagMap.p) {
+        findings.push({ level: "ERROR", text: "Missing required 'p=' policy tag (must be none, quarantine, or reject)." });
+        errors++;
+      } else if (["none", "quarantine", "reject"].indexOf(tagMap.p.toLowerCase()) === -1) {
+        findings.push({ level: "ERROR", text: "Invalid 'p=' policy value: '" + tagMap.p + "'. Allowed: none, quarantine, reject." });
+        errors++;
+      } else {
+        findings.push({ level: "OK", text: "Valid policy tag: p=" + tagMap.p + "." });
+      }
+      if (tagMap.sp && ["none", "quarantine", "reject"].indexOf(tagMap.sp.toLowerCase()) === -1) {
+        findings.push({ level: "ERROR", text: "Invalid subdomain policy 'sp=" + tagMap.sp + "'." });
+        errors++;
+      }
+      if (tagMap.pct) {
+        var pctNum = Number(tagMap.pct);
+        if (!Number.isInteger(pctNum) || pctNum < 0 || pctNum > 100) {
+          findings.push({ level: "ERROR", text: "Invalid 'pct=' value: '" + tagMap.pct + "'. Must be an integer from 0 to 100." });
+          errors++;
+        }
+      }
+      if (tagMap.rua && tagMap.rua.toLowerCase().indexOf("mailto:") === -1) {
+        findings.push({ level: "ERROR", text: "'rua=' URI must begin with 'mailto:' (e.g., rua=mailto:dmarc@example.com)." });
+        errors++;
+      } else if (!tagMap.rua) {
+        findings.push({ level: "WARN", text: "No 'rua=' aggregate reporting address set. Add one to monitor spoofing and delivery failures." });
+        warnings++;
+      }
+      if (tagMap.ruf && tagMap.ruf.toLowerCase().indexOf("mailto:") === -1) {
+        findings.push({ level: "ERROR", text: "'ruf=' URI must begin with 'mailto:'." });
+        errors++;
+      }
+      if (tagMap.adkim && ["r", "s"].indexOf(tagMap.adkim.toLowerCase()) === -1) {
+        findings.push({ level: "ERROR", text: "Invalid 'adkim=' value (use 'r' or 's')." });
+        errors++;
+      }
+      if (tagMap.aspf && ["r", "s"].indexOf(tagMap.aspf.toLowerCase()) === -1) {
+        findings.push({ level: "ERROR", text: "Invalid 'aspf=' value (use 'r' or 's')." });
+        errors++;
+      }
+    } else {
+      findings.push({ level: "ERROR", text: "Could not recognize record type. Start with 'v=spf1' for SPF or 'v=DMARC1;' for DMARC." });
+      errors++;
+    }
+
+    $("valType").textContent = type;
+    $("valLookups").textContent = type === "SPF" ? String(lookups) : "N/A";
+    $("valCountSub").textContent = errors + " errors, " + warnings + " warnings";
+    if (errors > 0) {
+      $("valStatus").textContent = "FAIL";
+      $("valStatus").style.color = "#f87171";
+      $("valStatusSub").textContent = "Fix errors before publishing";
+    } else if (warnings > 0) {
+      $("valStatus").textContent = "WARN";
+      $("valStatus").style.color = "#fbbf24";
+      $("valStatusSub").textContent = "Valid syntax with advisories";
+    } else {
+      $("valStatus").textContent = "PASS";
+      $("valStatus").style.color = "#34d399";
+      $("valStatusSub").textContent = "Ready for DNS publishing";
+    }
+
+    var ul = $("valFindings");
+    ul.innerHTML = "";
+    findings.forEach(function (f) {
+      var li = document.createElement("li");
+      li.innerHTML = "<strong>[" + f.level + "]</strong> " + f.text.replace(/</g, "&lt;");
+      ul.appendChild(li);
+    });
+  }
+
+  function copyText(text, label) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        $("copyStatus").textContent = label + " copied to clipboard.";
+      }).catch(function () {
+        $("copyStatus").textContent = "Copy ready — select and press Ctrl/Cmd+C.";
+      });
+    } else {
+      $("copyStatus").textContent = "Copy ready — select and press Ctrl/Cmd+C.";
+    }
+  }
+
+  ["spfDomain", "customIncludes", "spfQualifier", "customIp4", "customIp6"].forEach(function (id) {
+    $(id).addEventListener("input", buildSpf);
+    $(id).addEventListener("change", buildSpf);
+  });
+  document.querySelectorAll(".spf-prov").forEach(function (cb) { cb.addEventListener("change", buildSpf); });
+  ["dmarcPolicy", "dmarcSubPolicy", "dmarcPct", "dmarcAdkim", "dmarcAspf", "dmarcRua", "dmarcRuf"].forEach(function (id) {
+    $(id).addEventListener("input", buildDmarc);
+    $(id).addEventListener("change", buildDmarc);
+  });
+
+  $("copySpfBtn").addEventListener("click", function () { copyText($("spfOutput").value, "SPF TXT record"); });
+  $("copyDmarcBtn").addEventListener("click", function () { copyText($("dmarcOutput").value, "DMARC TXT record"); });
+  $("sendSpfToValBtn").addEventListener("click", function () { $("valInput").value = $("spfOutput").value; validateRecord(); });
+  $("sendDmarcToValBtn").addEventListener("click", function () { $("valInput").value = $("dmarcOutput").value; validateRecord(); });
+  $("runValBtn").addEventListener("click", validateRecord);
+  $("valInput").addEventListener("input", validateRecord);
+  $("sampleBadSpfBtn").addEventListener("click", function () {
+    $("valInput").value = "v=spf1 include:_spf.google.com include:spf.protection.outlook.com include:sendgrid.net include:mailgun.org include:amazonses.com include:spf.mtasv.net include:servers.mcsv.net include:spf.brevo.com include:spf.hubspotemail.net include:mail.zendesk.com include:spf.intercom.io ~all -all";
+    validateRecord();
+  });
+  $("sampleBadDmarcBtn").addEventListener("click", function () {
+    $("valInput").value = "v=DMARC1; p=block; pct=150; rua=dmarc@example.com";
+    validateRecord();
+  });
+  $("sampleGoodDmarcBtn").addEventListener("click", function () {
+    $("valInput").value = "v=DMARC1; p=reject; sp=reject; adkim=s; aspf=s; rua=mailto:dmarc@example.com;";
+    validateRecord();
+  });
+
+  buildSpf();
+  buildDmarc();
+  validateRecord();
+})();
+</script>
+</body>
+</html>

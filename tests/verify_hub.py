@@ -14,7 +14,9 @@ BASE = "https://kentsmallt.github.io/ai-creator-tools/"
 PAGES = ["index.html", "llms-txt-generator/index.html", "mcp-security-linter/index.html",
          "shorts-safezone-srt/index.html", "shopify-margin-calc/index.html",
          "shopify-discount-returns-profit/index.html", "srt-time-shifter/index.html",
-         "opusclip-alternative/index.html", "notion-web-clipper-alternative/index.html"]
+         "opusclip-alternative/index.html", "notion-web-clipper-alternative/index.html",
+         "spf-dmarc-record-generator/index.html", "srt-to-vtt-txt-converter/index.html",
+         "freelance-quarterly-tax-calculator/index.html", "apify-vs-saas-scraper-cost/index.html"]
 results = []
 
 def check(name, cond, detail=""):
@@ -74,7 +76,7 @@ for p in PAGES:
 try:
     sm = ET.parse(os.path.join(ROOT, "sitemap.xml")).getroot()
     locs = [e.text for e in sm.iter("{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
-    check("sitemap.xml parses and lists all 9 pages", sorted(locs) == sorted(BASE + p.replace("index.html", "") for p in PAGES), locs)
+    check("sitemap.xml parses and lists all 13 pages", sorted(locs) == sorted(BASE + p.replace("index.html", "") for p in PAGES), locs)
 except Exception as e:
     check("sitemap.xml parses", False, e)
 rb = read("robots.txt")

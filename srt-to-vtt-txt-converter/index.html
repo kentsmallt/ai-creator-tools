@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SRT to WebVTT (.vtt) &amp; Clean Transcript (.txt) Converter (Free)</title>
+<meta name="description" content="Free 100% local SRT to WebVTT (.vtt) and clean plain-text transcript (.txt) converter. Strip HTML/ASS tags, merge paragraphs, or keep [MM:SS] timestamps in your browser.">
+<link rel="canonical" href="https://kentsmallt.github.io/ai-creator-tools/srt-to-vtt-txt-converter/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AI Creator Tools Hub">
+<meta property="og:title" content="SRT to WebVTT (.vtt) &amp; Clean Transcript (.txt) Converter (Free)">
+<meta property="og:description" content="Convert SubRip (.srt) files to HTML5 WebVTT (.vtt) and clean plain-text transcripts (.txt) locally in your browser with zero file uploads.">
+<meta property="og:url" content="https://kentsmallt.github.io/ai-creator-tools/srt-to-vtt-txt-converter/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="SRT to WebVTT (.vtt) &amp; Clean Transcript (.txt) Converter (Free)">
+<meta name="twitter:description" content="Convert .srt subtitles to .vtt and clean .txt transcripts locally with zero uploads.">
+<meta name="theme-color" content="#0b1020">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📝</text></svg>">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "SRT to WebVTT (.vtt) & Clean Transcript (.txt) Converter",
+  "url": "https://kentsmallt.github.io/ai-creator-tools/srt-to-vtt-txt-converter/",
+  "description": "Free browser-based SubRip (.srt) to WebVTT (.vtt) and plain-text transcript (.txt) converter with HTML/ASS tag stripping, paragraph merging, and optional [MM:SS] timestamps.",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Any (runs in the browser)",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "AI Creator Tools Hub",
+    "url": "https://kentsmallt.github.io/ai-creator-tools/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to convert an SRT subtitle file to WebVTT (.vtt) or clean text (.txt)",
+  "step": [
+    {"@type": "HowToStep", "name": "Paste or drop your .srt file", "text": "Drop a local .srt subtitle file onto the dropzone or paste the subtitle text directly into the input box."},
+    {"@type": "HowToStep", "name": "Choose transcript cleanup options", "text": "Toggle HTML/ASS tag removal, paragraph merging, or inline [MM:SS] timestamps for your plain-text transcript."},
+    {"@type": "HowToStep", "name": "Inspect live WebVTT and TXT outputs", "text": "Review the converted WEBVTT output (with comma-to-dot millisecond timestamps) and the clean transcript side by side."},
+    {"@type": "HowToStep", "name": "Copy or download .vtt / .txt", "text": "Click Download .vtt for HTML5 video players or Download .txt for blog posts, show notes, and AI summaries."}
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the difference between SRT and WebVTT (.vtt)?",
+      "acceptedAnswer": {"@type": "Answer", "text": "WebVTT starts with a WEBVTT header line and uses a period (00:01:02.500) instead of a comma (00:01:02,500) for milliseconds. HTML5 video track elements require WebVTT rather than SRT."}
+    },
+    {
+      "@type": "Question",
+      "name": "Does this converter upload my subtitle or transcript files?",
+      "acceptedAnswer": {"@type": "Answer", "text": "No. File reading, parsing, WebVTT formatting, and transcript cleanup run 100% in JavaScript inside your browser. Nothing is uploaded to any server."}
+    },
+    {
+      "@type": "Question",
+      "name": "Can I strip italic tags and ASS positioning codes like {\\an8}?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Yes. Leave 'Remove HTML/ASS tags' checked to automatically strip tags such as <i>, <b>, <font>, and {\\an8} from your output."}
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "AI Creator Tools Hub", "item": "https://kentsmallt.github.io/ai-creator-tools/"},
+    {"@type": "ListItem", "position": 2, "name": "SRT to WebVTT & Transcript Converter", "item": "https://kentsmallt.github.io/ai-creator-tools/srt-to-vtt-txt-converter/"}
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site"><div class="nav"><a class="brand" href="../">🛠️ AI Creator Tools Hub</a><nav aria-label="Tools"><a href="../">Hub</a><a href="../srt-to-vtt-txt-converter/" aria-current="page">SRT to VTT/TXT</a><a href="../srt-time-shifter/">SRT Shifter</a><a href="../shorts-safezone-srt/">Shorts Safe Zone</a><a href="../spf-dmarc-record-generator/">SPF &amp; DMARC</a><a href="../apify-vs-saas-scraper-cost/">Apify vs SaaS</a></nav></div></header>
+<main>
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../">Home</a> / <span>SRT to WebVTT (.vtt) &amp; Clean Transcript (.txt) Converter</span></nav>
+<div class="pill-note">100% Local · Zero Uploads · Instant .vtt &amp; .txt Downloads</div>
+<h1>SRT to WebVTT (.vtt) &amp; Clean Transcript (.txt) Converter</h1>
+<p class="lead">Convert SubRip (<code>.srt</code>) captions into HTML5-ready WebVTT (<code>.vtt</code>) and clean, readable transcripts (<code>.txt</code>) in one click. Files never leave your browser.</p>
+
+<section class="card" aria-label="SRT Input">
+  <h2>1. Paste or Upload Your .srt File</h2>
+  <div class="dropzone" id="srtDropzone" tabindex="0" role="button" aria-label="Drop .srt file or click to upload">
+    <strong>Drop an <code>.srt</code> file here</strong> or click to choose a local file
+    <input type="file" id="srtFileInput" accept=".srt,.txt,text/plain" style="display:none">
+  </div>
+  <label for="srtInput">SRT Source Input</label>
+  <textarea id="srtInput" rows="8" placeholder="Paste your .srt subtitle text here..."></textarea>
+  <div class="btn-group">
+    <button type="button" class="btn primary btn-sm" id="loadSampleBtn">Load Sample SRT</button>
+    <button type="button" class="btn btn-sm" id="clearSrtBtn">Clear</button>
+  </div>
+
+  <div class="btn-group" style="margin-top:14px;gap:16px">
+    <label style="display:flex;align-items:center;gap:6px;margin:0;font-weight:500"><input type="checkbox" id="optStripTags" checked style="width:auto"> Remove HTML/ASS tags (<code>&lt;i&gt;</code>, <code>{\\an8}</code>)</label>
+    <label style="display:flex;align-items:center;gap:6px;margin:0;font-weight:500"><input type="checkbox" id="optMergePara" checked style="width:auto"> Merge into paragraphs (TXT)</label>
+    <label style="display:flex;align-items:center;gap:6px;margin:0;font-weight:500"><input type="checkbox" id="optTimestamps" style="width:auto"> Keep <code>[MM:SS]</code> inline timestamps (TXT)</label>
+    <label style="display:flex;align-items:center;gap:6px;margin:0;font-weight:500"><input type="checkbox" id="optVttNums" style="width:auto"> Keep cue numbers in WebVTT</label>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi"><div class="k-label">Parsed Cues</div><div class="k-val" id="statCues">0</div><div class="k-sub">Valid SRT blocks</div></div>
+    <div class="kpi"><div class="k-label">Word Count</div><div class="k-val" id="statWords">0</div><div class="k-sub">Clean transcript words</div></div>
+    <div class="kpi"><div class="k-label">Characters</div><div class="k-val" id="statChars">0</div><div class="k-sub">Plain-text length</div></div>
+    <div class="kpi"><div class="k-label">Est. Speaking Time</div><div class="k-val" id="statTime">0m 0s</div><div class="k-sub">At ~150 words/min</div></div>
+  </div>
+</section>
+
+<section class="cols" style="margin-top:20px" aria-label="Converted Outputs">
+  <div class="card">
+    <h2>2. WebVTT Output (<code>.vtt</code>)</h2>
+    <p class="small">Includes <code>WEBVTT</code> header and converts <code>00:01:02,500</code> commas to <code>00:01:02.500</code> periods for HTML5 <code>&lt;track&gt;</code> players.</p>
+    <label for="vttOutput">Converted WebVTT</label>
+    <textarea id="vttOutput" rows="10" readonly></textarea>
+    <div class="btn-group">
+      <button type="button" class="btn primary btn-sm" id="copyVttBtn">Copy .vtt</button>
+      <button type="button" class="btn btn-sm" id="dlVttBtn">Download .vtt</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>3. Clean Plain-Text Transcript (<code>.txt</code>)</h2>
+    <p class="small">Ready for YouTube descriptions, blog repurposing, newsletter drafts, or pasting into an LLM without timestamp noise.</p>
+    <label for="txtOutput">Clean Transcript</label>
+    <textarea id="txtOutput" rows="10" readonly></textarea>
+    <div class="btn-group">
+      <button type="button" class="btn primary btn-sm" id="copyTxtBtn">Copy .txt</button>
+      <button type="button" class="btn btn-sm" id="dlTxtBtn">Download .txt</button>
+    </div>
+  </div>
+</section>
+<p class="small" id="actionStatus" aria-live="polite" style="margin-top:8px"></p>
+
+<section class="card" style="margin-top:20px" aria-label="Creator Workflow Links">
+  <h2>Complete Your Short-Form Caption &amp; Automation Workflow</h2>
+  <p>Fix out-of-sync timestamps, check TikTok/Shorts/Reels safe zones, or automate 9:16 vertical exports locally with FFmpeg + MCP.</p>
+  <div class="btn-group">
+    <a class="btn" href="../srt-time-shifter/">SRT Time Shifter &amp; FPS Drift Fixer →</a>
+    <a class="btn" href="../shorts-safezone-srt/">Shorts Safe-Zone &amp; Caption Cleaner →</a>
+    <a class="btn primary" href="https://kentsmallt.github.io/shorts-studio-mcp/" rel="noopener">Shorts Studio MCP (Local FFmpeg) →</a>
+    <a class="btn" href="https://nutty230.gumroad.com/" rel="noopener">Creator &amp; Pro Kits on Gumroad →</a>
+  </div>
+</section>
+
+<section class="card faq" style="margin-top:20px" aria-label="Frequently Asked Questions">
+  <h2>Frequently Asked Questions</h2>
+  <details open><summary>What is the difference between SRT and WebVTT (.vtt)?</summary><p>WebVTT requires a <code>WEBVTT</code> header on line 1 and uses a dot (<code>.</code>) instead of a comma (<code>,</code>) for milliseconds. Modern browsers require <code>.vtt</code> for native <code>&lt;video&gt;</code> captions.</p></details>
+  <details><summary>How are paragraphs merged in the clean TXT output?</summary><p>When "Merge into paragraphs" is checked, consecutive cues are joined cleanly and grouped into readable paragraphs (breaking on sentence boundaries every ~4 cues or long pauses).</p></details>
+  <details><summary>Does this work offline or with large podcast transcripts?</summary><p>Yes. Everything runs in browser memory with no file size upload limits or server queues.</p></details>
+</section>
+</main>
+<footer>100% client-side subtitle &amp; transcript converter · <a href="../">AI Creator Tools Hub</a> · <a href="../llms.txt">llms.txt</a> · <a href="https://nutty230.gumroad.com/?utm_source=ai-creator-tools&amp;utm_medium=srt-vtt-txt" rel="noopener">Pro Kits on Gumroad</a></footer>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var SAMPLE = [
+    "1",
+    "00:00:00,400 --> 00:00:03,250",
+    "{\\an8}<i>Welcome back!</i> Today we are fixing broken captions",
+    "in under 30 seconds.",
+    "",
+    "2",
+    "00:00:03,400 --> 00:00:06,900",
+    "Most HTML5 video players reject raw SRT files",
+    "because they expect WebVTT timestamps.",
+    "",
+    "3",
+    "00:00:07,100 --> 00:00:11,050",
+    "<b>Step one:</b> drop your .srt file here to convert commas to dots.",
+    "",
+    "4",
+    "00:00:11,300 --> 00:00:15,500",
+    "Step two: export a clean transcript for show notes or blog posts."
+  ].join("\n");
+
+  function cleanText(text, stripTags) {
+    var s = text;
+    if (stripTags) {
+      s = s.replace(/\{\\[^}]*\}/g, "").replace(/<\/?[a-zA-Z][^>]*>/g, "");
+    }
+    return s.replace(/[ \t]+/g, " ").trim();
+  }
+
+  function formatMmSs(ts) {
+    var m = ts.match(/^(\d{2}):(\d{2}):(\d{2})/);
+    if (!m) return "[00:00]";
+    var totalMin = parseInt(m[1], 10) * 60 + parseInt(m[2], 10);
+    return "[" + String(totalMin).padStart(2, "0") + ":" + m[3] + "]";
+  }
+
+  function parseSrt(raw) {
+    var normalized = (raw || "").replace(/^\uFEFF/, "").replace(/\r\n/g, "\n").replace(/\r/g, "\n").trim();
+    if (!normalized) return [];
+    var blocks = normalized.split(/\n{2,}/);
+    var cues = [];
+    blocks.forEach(function (block) {
+      var lines = block.split("\n").map(function (l) { return l.trimEnd(); }).filter(function (l) { return l.length > 0; });
+      if (!lines.length) return;
+      var tsIdx = -1;
+      for (var i = 0; i < Math.min(lines.length, 3); i++) {
+        if (lines[i].indexOf("-->") !== -1) { tsIdx = i; break; }
+      }
+      if (tsIdx === -1) return;
+      var parts = lines[tsIdx].split("-->");
+      if (parts.length < 2) return;
+      var start = parts[0].trim();
+      var end = parts[1].trim().split(/\s+/)[0];
+      var body = lines.slice(tsIdx + 1).join("\n");
+      cues.push({ start: start, end: end, text: body });
+    });
+    return cues;
+  }
+
+  function convert() {
+    var cues = parseSrt($("srtInput").value);
+    var stripTags = $("optStripTags").checked;
+    var mergePara = $("optMergePara").checked;
+    var keepTs = $("optTimestamps").checked;
+    var keepVttNums = $("optVttNums").checked;
+
+    var vttBlocks = ["WEBVTT"];
+    var txtLines = [];
+
+    cues.forEach(function (c, idx) {
+      var vttStart = c.start.replace(",", ".");
+      var vttEnd = c.end.replace(",", ".");
+      var bodyLines = c.text.split("\n").map(function (l) { return cleanText(l, stripTags); }).filter(Boolean);
+      var vttBody = bodyLines.join("\n");
+      if (keepVttNums) {
+        vttBlocks.push(String(idx + 1) + "\n" + vttStart + " --> " + vttEnd + "\n" + vttBody);
+      } else {
+        vttBlocks.push(vttStart + " --> " + vttEnd + "\n" + vttBody);
+      }
+
+      var flat = bodyLines.join(" ").replace(/\s+/g, " ").trim();
+      if (flat) {
+        txtLines.push({ ts: formatMmSs(vttStart), text: flat });
+      }
+    });
+
+    var vttOut = cues.length ? vttBlocks.join("\n\n") + "\n" : "";
+    var txtOut = "";
+    if (txtLines.length) {
+      if (mergePara && !keepTs) {
+        var paras = [];
+        var buf = [];
+        txtLines.forEach(function (item, i) {
+          buf.push(item.text);
+          var endsSentence = /[.!?]["']?$/.test(item.text);
+          if ((buf.length >= 3 && endsSentence) || buf.length >= 5 || i === txtLines.length - 1) {
+            paras.push(buf.join(" "));
+            buf = [];
+          }
+        });
+        txtOut = paras.join("\n\n");
+      } else {
+        txtOut = txtLines.map(function (item) {
+          return keepTs ? item.ts + " " + item.text : item.text;
+        }).join("\n");
+      }
+    }
+
+    $("vttOutput").value = vttOut;
+    $("txtOutput").value = txtOut;
+
+    var words = txtOut.trim() ? txtOut.trim().split(/\s+/).length : 0;
+    var secs = Math.round((words / 150) * 60);
+    $("statCues").textContent = String(cues.length);
+    $("statWords").textContent = String(words);
+    $("statChars").textContent = String(txtOut.length);
+    $("statTime").textContent = Math.floor(secs / 60) + "m " + (secs % 60) + "s";
+  }
+
+  function downloadFile(content, filename, mime) {
+    if (!content) { $("actionStatus").textContent = "Nothing to download yet — paste or load an SRT file first."; return; }
+    var blob = new Blob([content], { type: mime });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    $("actionStatus").textContent = "Downloaded " + filename + ".";
+  }
+
+  function copyOut(text, label) {
+    if (!text) { $("actionStatus").textContent = "Nothing to copy yet."; return; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        $("actionStatus").textContent = label + " copied to clipboard.";
+      }).catch(function () { $("actionStatus").textContent = "Select the output text and press Ctrl/Cmd+C."; });
+    }
+  }
+
+  function readLocalFile(file) {
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function (e) {
+      $("srtInput").value = String(e.target.result || "");
+      convert();
+      $("actionStatus").textContent = "Loaded " + file.name + " locally.";
+    };
+    reader.readAsText(file);
+  }
+
+  var dz = $("srtDropzone");
+  dz.addEventListener("click", function () { $("srtFileInput").click(); });
+  dz.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); $("srtFileInput").click(); } });
+  dz.addEventListener("dragover", function (e) { e.preventDefault(); dz.classList.add("drag"); });
+  dz.addEventListener("dragleave", function () { dz.classList.remove("drag"); });
+  dz.addEventListener("drop", function (e) {
+    e.preventDefault(); dz.classList.remove("drag");
+    if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) readLocalFile(e.dataTransfer.files[0]);
+  });
+  $("srtFileInput").addEventListener("change", function (e) {
+    if (e.target.files && e.target.files[0]) readLocalFile(e.target.files[0]);
+  });
+
+  ["srtInput", "optStripTags", "optMergePara", "optTimestamps", "optVttNums"].forEach(function (id) {
+    $(id).addEventListener("input", convert);
+    $(id).addEventListener("change", convert);
+  });
+  $("loadSampleBtn").addEventListener("click", function () { $("srtInput").value = SAMPLE; convert(); });
+  $("clearSrtBtn").addEventListener("click", function () { $("srtInput").value = ""; convert(); });
+  $("copyVttBtn").addEventListener("click", function () { copyOut($("vttOutput").value, "WebVTT"); });
+  $("copyTxtBtn").addEventListener("click", function () { copyOut($("txtOutput").value, "Transcript"); });
+  $("dlVttBtn").addEventListener("click", function () { downloadFile($("vttOutput").value, "subtitles.vtt", "text/vtt;charset=utf-8"); });
+  $("dlTxtBtn").addEventListener("click", function () { downloadFile($("txtOutput").value, "transcript.txt", "text/plain;charset=utf-8"); });
+
+  $("srtInput").value = SAMPLE;
+  convert();
+})();
+</script>
+</body>
+</html>
