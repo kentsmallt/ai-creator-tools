@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Debt Snowball vs Avalanche Payoff Calculator (2027 Free)</title>
+<meta name="description" content="Compare Debt Snowball (smallest balance first) vs Debt Avalanche (highest APR first) with a real month-by-month amortization engine, exact interest saved, and debt-free dates.">
+<link rel="canonical" href="https://kentsmallt.github.io/ai-creator-tools/debt-snowball-vs-avalanche/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AI Creator Tools Hub">
+<meta property="og:title" content="Debt Snowball vs Avalanche Payoff Calculator (2027 Free)">
+<meta property="og:description" content="Interactive month-by-month amortization calculator comparing Debt Snowball vs Debt Avalanche payoff order, total interest paid, and exact months saved.">
+<meta property="og:url" content="https://kentsmallt.github.io/ai-creator-tools/debt-snowball-vs-avalanche/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Debt Snowball vs Avalanche Payoff Calculator">
+<meta name="twitter:description" content="Real month-by-month debt payoff simulator: compare Snowball vs Avalanche interest saved and debt-free dates locally in your browser.">
+<meta name="theme-color" content="#0b1020">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>❄️</text></svg>">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Debt Snowball vs Avalanche Interactive Payoff Calculator",
+  "url": "https://kentsmallt.github.io/ai-creator-tools/debt-snowball-vs-avalanche/",
+  "description": "Free 100% client-side month-by-month amortization calculator comparing Debt Snowball (smallest balance first) against Debt Avalanche (highest APR first) with exact interest saved, months saved, and debt-free dates.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any (runs in the browser)",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+  "publisher": {"@type": "Organization", "name": "AI Creator Tools Hub", "url": "https://kentsmallt.github.io/ai-creator-tools/"}
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to compare Debt Snowball vs Debt Avalanche payoff plans",
+  "step": [
+    {"@type": "HowToStep", "name": "Enter each debt balance, APR, and minimum payment", "text": "Edit the preloaded credit card, store card, auto loan, and personal loan rows or add your own accounts."},
+    {"@type": "HowToStep", "name": "Set your Extra Monthly Payment budget", "text": "Use the slider or input box to test adding extra monthly cash (for example, savings from cutting unused subscriptions)."},
+    {"@type": "HowToStep", "name": "Compare Snowball vs Avalanche outputs", "text": "Review exact payoff months, debt-free dates, total interest paid, payoff sequence, and exact interest saved by Avalanche over Snowball."}
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the difference between Debt Snowball and Debt Avalanche?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Both methods pay the minimum on every account and roll freed-up payments into one target debt. Debt Snowball targets the smallest balance first for faster psychological wins; Debt Avalanche targets the highest APR first to minimize total interest paid."}
+    },
+    {
+      "@type": "Question",
+      "name": "What happens if a minimum payment does not cover monthly interest?",
+      "acceptedAnswer": {"@type": "Answer", "text": "The simulator detects negative amortization automatically, caps iterations at 600 months (50 years) so the page never freezes, and warns you to raise your monthly payment."}
+    },
+    {
+      "@type": "Question",
+      "name": "Is my debt list saved on a server?",
+      "acceptedAnswer": {"@type": "Answer", "text": "No. All amortization math runs locally in JavaScript inside your browser with zero external requests."}
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "AI Creator Tools Hub", "item": "https://kentsmallt.github.io/ai-creator-tools/"},
+    {"@type": "ListItem", "position": 2, "name": "Debt Snowball vs Avalanche", "item": "https://kentsmallt.github.io/ai-creator-tools/debt-snowball-vs-avalanche/"}
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site"><div class="nav"><a class="brand" href="../">🛠️ AI Creator Tools Hub</a><nav aria-label="Tools"><a href="../">Hub</a><a href="../debt-snowball-vs-avalanche/" aria-current="page">Debt Payoff</a><a href="../subscription-leak-calculator/">Subscription Leak</a><a href="../freelance-quarterly-tax-calculator/">Quarterly Tax</a><a href="../tiktok-youtube-caption-checker/">Caption CPS</a><a href="../shopify-discount-returns-profit/">Shopify Profit</a></nav></div></header>
+<main>
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../">Home</a> / <span>Debt Snowball vs Avalanche Interactive Payoff Calculator</span></nav>
+<div class="pill-note">100% Client-Side &middot; Real Month-by-Month Amortization &middot; 2027 Plan</div>
+<h1>Debt Snowball vs Avalanche Payoff Calculator</h1>
+<p class="lead">Compare paying off your <strong>smallest balance first (Snowball)</strong> against your <strong>highest APR first (Avalanche)</strong> using a real month-by-month amortization engine. Adjust your extra monthly budget to see exact interest saved and your debt-free date.</p>
+
+<section aria-label="Comparison KPIs">
+  <div class="kpi-grid">
+    <div class="kpi"><div class="k-label">Total Starting Debt</div><div class="k-val" id="kpiTotalDebt">$0</div><div class="k-sub" id="kpiMinPay">$0/mo min payments</div></div>
+    <div class="kpi"><div class="k-label">Avalanche Interest Saved</div><div class="k-val ok" id="kpiIntSaved">$0</div><div class="k-sub" id="kpiMoSaved">0 months faster</div></div>
+    <div class="kpi"><div class="k-label">Avalanche Debt-Free</div><div class="k-val" id="kpiAvDate">-</div><div class="k-sub" id="kpiAvInt">$0 total interest</div></div>
+    <div class="kpi"><div class="k-label">Snowball Debt-Free</div><div class="k-val" id="kpiSnDate">-</div><div class="k-sub" id="kpiSnInt">$0 total interest</div></div>
+  </div>
+</section>
+
+<div id="debtWarn" class="warnbox" style="display:none"></div>
+
+<section class="cols" aria-label="Debt Inputs and Strategy Comparison">
+  <div class="card">
+    <h2>1. Your Debts &amp; Extra Monthly Budget</h2>
+    <label for="extraBudget">Extra Monthly Payment Above Minimums ($): <strong id="extraBudgetLbl">$300</strong></label>
+    <div class="row">
+      <div><input id="extraSlider" type="range" min="0" max="2000" step="25" value="300" aria-label="Extra monthly payment slider"></div>
+      <div style="max-width:140px"><input id="extraBudget" type="number" min="0" step="10" value="300" aria-label="Extra monthly payment dollars"></div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Account</th><th>Balance ($)</th><th>APR (%)</th><th>Min/mo ($)</th><th></th></tr>
+        </thead>
+        <tbody id="debtRows"></tbody>
+      </table>
+    </div>
+
+    <h3>Add Debt Account</h3>
+    <div class="row">
+      <div><label for="addDebtName">Name</label><input id="addDebtName" type="text" placeholder="e.g., Medical Card"></div>
+      <div><label for="addDebtBal">Balance ($)</label><input id="addDebtBal" type="number" min="0" step="10" placeholder="2500"></div>
+    </div>
+    <div class="row">
+      <div><label for="addDebtApr">APR (%)</label><input id="addDebtApr" type="number" min="0" max="99" step="0.01" placeholder="19.99"></div>
+      <div><label for="addDebtMin">Min Payment ($)</label><input id="addDebtMin" type="number" min="0" step="5" placeholder="75"></div>
+    </div>
+    <div class="btn-group">
+      <button type="button" class="primary" id="btnAddDebt">+ Add Debt</button>
+      <button type="button" id="btnResetDebts">Reset Sample Debts</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>2. Side-by-Side Comparison</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Metric</th><th>Snowball (Smallest First)</th><th>Avalanche (Highest APR)</th></tr>
+        </thead>
+        <tbody id="compareTable"></tbody>
+      </table>
+    </div>
+
+    <h3>Payoff Order</h3>
+    <div class="honest-grid">
+      <div class="kpi">
+        <div class="k-label">Snowball Order</div>
+        <ol id="snOrder" class="small" style="padding-left:18px;margin:8px 0 0"></ol>
+      </div>
+      <div class="kpi">
+        <div class="k-label">Avalanche Order</div>
+        <ol id="avOrder" class="small" style="padding-left:18px;margin:8px 0 0"></ol>
+      </div>
+    </div>
+
+    <div class="warnbox">
+      <strong>Need extra monthly cash?</strong> Find $100&ndash;$300/month fast with our <a href="../subscription-leak-calculator/">2027 Subscription Leak Calculator</a> and roll it directly into your Extra Monthly Payment slider above.
+    </div>
+  </div>
+</section>
+
+<section class="cta" aria-label="Related Tools and Pro Kits">
+  <h2>Build Your 2027 Cashflow Buffer</h2>
+  <p>Combine debt elimination with zero-subscription digital toolkits and free financial calculators.</p>
+  <div class="btn-group">
+    <a class="btn primary" href="../subscription-leak-calculator/">Find Extra Cash via Subscription Audit &rarr;</a>
+    <a class="btn" href="https://nutty230.gumroad.com/?utm_source=ai-creator-tools&amp;utm_medium=debt-calc" rel="noopener">Explore Pro Kits on Gumroad &rarr;</a>
+    <a class="btn" href="../freelance-quarterly-tax-calculator/">Quarterly Tax Calculator &rarr;</a>
+  </div>
+</section>
+
+<section class="faq" aria-label="Frequently Asked Questions">
+  <h2>Frequently Asked Questions</h2>
+  <details><summary>Which method always pays less total interest?</summary><p>Debt Avalanche (highest APR first) is mathematically optimal for minimizing total interest paid. Debt Snowball (smallest balance first) sometimes ties Avalanche if your smallest balance also has the highest APR, and can be easier to stick with if early quick wins keep you motivated.</p></details>
+  <details><summary>Does this simulator roll paid-off minimums into the next debt?</summary><p>Yes. Once any debt reaches $0, its freed-up minimum payment automatically rolls into your total monthly snowball/avalanche budget until every debt is eliminated.</p></details>
+</section>
+</main>
+<footer>Free, 100% client-side tools &middot; <a href="../">All 16 Tools</a> &middot; <a href="../llms.txt">llms.txt</a> &middot; <a href="https://nutty230.gumroad.com/?utm_source=ai-creator-tools&amp;utm_medium=footer" rel="noopener">Pro Kits on Gumroad</a></footer>
+
+<script>
+(function(){
+  const DEFAULTS = [
+    { name: "High-APR Credit Card", balance: 6800, apr: 26.99, minPay: 185 },
+    { name: "Small Store Card", balance: 1450, apr: 9.99, minPay: 55 },
+    { name: "Auto Loan", balance: 11200, apr: 6.90, minPay: 310 },
+    { name: "Personal Loan", balance: 4200, apr: 12.50, minPay: 140 }
+  ];
+  let debts = DEFAULTS.map(x => Object.assign({}, x));
+  const fmt = n => "$" + (Number(n) || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const fmt0 = n => "$" + Math.round(Number(n) || 0).toLocaleString("en-US");
+
+  function addMonthsLabel(months) {
+    if (!Number.isFinite(months) || months >= 600) return "50+ yrs (cap)";
+    const d = new Date(2027, 0, 1);
+    d.setMonth(d.getMonth() + months);
+    return d.toLocaleDateString("en-US", { month: "short", year: "numeric" });
+  }
+
+  function simulate(list, extraMonthly, mode) {
+    const active = list
+      .filter(d => (Number(d.balance) || 0) > 0.005)
+      .map((d, idx) => ({
+        id: idx,
+        name: d.name || ("Debt " + (idx + 1)),
+        bal: Math.max(0, Number(d.balance) || 0),
+        apr: Math.max(0, Number(d.apr) || 0),
+        minPay: Math.max(0, Number(d.minPay) || 0),
+        paidMonth: null
+      }));
+    if (!active.length) return { months: 0, totalInterest: 0, totalPaid: 0, order: [], capped: false, negAmort: false };
+
+    const totalBudget = active.reduce((s, d) => s + d.minPay, 0) + Math.max(0, Number(extraMonthly) || 0);
+    let months = 0, totalInterest = 0, totalPaid = 0, negAmort = false;
+    const order = [];
+    const MAX_MONTHS = 600;
+
+    while (months < MAX_MONTHS && active.some(d => d.bal > 0.005)) {
+      months++;
+      let monthInterest = 0;
+      active.forEach(d => {
+        if (d.bal > 0.005) {
+          const interest = d.bal * (d.apr / 100 / 12);
+          d.bal += interest;
+          monthInterest += interest;
+          totalInterest += interest;
+        }
+      });
+      if (totalBudget <= monthInterest + 0.01) negAmort = true;
+
+      let pool = totalBudget;
+      // 1. Pay minimums on all open debts
+      active.forEach(d => {
+        if (d.bal <= 0.005) return;
+        const pay = Math.min(d.bal, d.minPay, pool);
+        d.bal -= pay;
+        pool -= pay;
+        totalPaid += pay;
+        if (d.bal <= 0.005 && d.paidMonth === null) {
+          d.bal = 0;
+          d.paidMonth = months;
+          order.push({ name: d.name, month: months });
+        }
+      });
+
+      // 2. Direct remaining pool to target strategy
+      if (pool > 0.005) {
+        const open = active.filter(d => d.bal > 0.005);
+        open.sort((a, b) => {
+          if (mode === "snowball") return (a.bal - b.bal) || (b.apr - a.apr);
+          return (b.apr - a.apr) || (a.bal - b.bal);
+        });
+        for (let i = 0; i < open.length && pool > 0.005; i++) {
+          const d = open[i];
+          const pay = Math.min(d.bal, pool);
+          d.bal -= pay;
+          pool -= pay;
+          totalPaid += pay;
+          if (d.bal <= 0.005 && d.paidMonth === null) {
+            d.bal = 0;
+            d.paidMonth = months;
+            order.push({ name: d.name, month: months });
+          }
+        }
+      }
+    }
+
+    const capped = active.some(d => d.bal > 0.005);
+    return { months, totalInterest, totalPaid, order, capped, negAmort };
+  }
+
+  function escapeAttr(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
+  const tbody = document.getElementById("debtRows");
+  const extraInput = document.getElementById("extraBudget");
+  const extraSlider = document.getElementById("extraSlider");
+
+  function renderTable() {
+    tbody.innerHTML = "";
+    debts.forEach((d, i) => {
+      const tr = document.createElement("tr");
+      tr.innerHTML =
+        '<td><input type="text" data-k="name" data-i="' + i + '" value="' + escapeAttr(d.name) + '" aria-label="Debt name"></td>' +
+        '<td><input type="number" min="0" step="10" data-k="balance" data-i="' + i + '" value="' + d.balance + '" aria-label="Debt balance"></td>' +
+        '<td><input type="number" min="0" max="99" step="0.01" data-k="apr" data-i="' + i + '" value="' + d.apr + '" aria-label="APR percent"></td>' +
+        '<td><input type="number" min="0" step="5" data-k="minPay" data-i="' + i + '" value="' + d.minPay + '" aria-label="Minimum monthly payment"></td>' +
+        '<td><button type="button" class="btn-sm" data-del="' + i + '" aria-label="Remove debt">&times;</button></td>';
+      tbody.appendChild(tr);
+    });
+    compute();
+  }
+
+  function compute() {
+    const extra = Math.max(0, parseFloat(extraInput.value) || 0);
+    document.getElementById("extraBudgetLbl").textContent = fmt0(extra);
+    const totalDebt = debts.reduce((s, d) => s + Math.max(0, Number(d.balance) || 0), 0);
+    const totalMin = debts.reduce((s, d) => s + Math.max(0, Number(d.minPay) || 0), 0);
+
+    const sn = simulate(debts, extra, "snowball");
+    const av = simulate(debts, extra, "avalanche");
+
+    document.getElementById("kpiTotalDebt").textContent = fmt0(totalDebt);
+    document.getElementById("kpiMinPay").textContent = fmt0(totalMin) + "/mo mins + " + fmt0(extra) + " extra";
+
+    const intSaved = Math.max(0, sn.totalInterest - av.totalInterest);
+    const moSaved = Math.max(0, sn.months - av.months);
+    document.getElementById("kpiIntSaved").textContent = fmt(intSaved);
+    document.getElementById("kpiMoSaved").textContent = moSaved > 0 ? (moSaved + " month" + (moSaved === 1 ? "" : "s") + " faster than Snowball") : "Same timeline, lower interest";
+    document.getElementById("kpiAvDate").textContent = addMonthsLabel(av.months);
+    document.getElementById("kpiAvInt").textContent = fmt(av.totalInterest) + " interest (" + av.months + " mo)";
+    document.getElementById("kpiSnDate").textContent = addMonthsLabel(sn.months);
+    document.getElementById("kpiSnInt").textContent = fmt(sn.totalInterest) + " interest (" + sn.months + " mo)";
+
+    const warn = document.getElementById("debtWarn");
+    if (sn.capped || av.capped || sn.negAmort || av.negAmort) {
+      warn.style.display = "block";
+      warn.innerHTML = "<strong>Payment Warning:</strong> Your total monthly payment (" + fmt(totalMin + extra) + ") is too low relative to monthly interest charges, so balances do not pay off within 50 years. Increase minimum payments or your Extra Monthly Payment budget.";
+    } else {
+      warn.style.display = "none";
+    }
+
+    document.getElementById("compareTable").innerHTML =
+      "<tr><td>Payoff Timeline</td><td>" + sn.months + " months</td><td><strong>" + av.months + " months</strong></td></tr>" +
+      "<tr><td>Debt-Free Date</td><td>" + addMonthsLabel(sn.months) + "</td><td><strong>" + addMonthsLabel(av.months) + "</strong></td></tr>" +
+      "<tr><td>Total Interest Paid</td><td>" + fmt(sn.totalInterest) + "</td><td><strong class='ok'>" + fmt(av.totalInterest) + "</strong></td></tr>" +
+      "<tr><td>Total Amount Paid</td><td>" + fmt(sn.totalPaid) + "</td><td>" + fmt(av.totalPaid) + "</td></tr>" +
+      "<tr><td>Interest Saved (Avalanche)</td><td>Baseline</td><td><strong class='ok'>" + fmt(intSaved) + "</strong></td></tr>";
+
+    document.getElementById("snOrder").innerHTML = sn.order.map(o => "<li>" + escapeAttr(o.name) + " (mo " + o.month + ")</li>").join("") || "<li>None</li>";
+    document.getElementById("avOrder").innerHTML = av.order.map(o => "<li>" + escapeAttr(o.name) + " (mo " + o.month + ")</li>").join("") || "<li>None</li>";
+  }
+
+  tbody.addEventListener("input", function(e) {
+    const t = e.target;
+    const i = Number(t.getAttribute("data-i"));
+    const k = t.getAttribute("data-k");
+    if (!k || Number.isNaN(i) || !debts[i]) return;
+    debts[i][k] = k === "name" ? t.value : (parseFloat(t.value) || 0);
+    compute();
+  });
+
+  tbody.addEventListener("click", function(e) {
+    const del = e.target.getAttribute("data-del");
+    if (del !== null) {
+      debts.splice(Number(del), 1);
+      renderTable();
+    }
+  });
+
+  extraSlider.addEventListener("input", function() { extraInput.value = extraSlider.value; compute(); });
+  extraInput.addEventListener("input", function() { extraSlider.value = Math.min(2000, Math.max(0, parseFloat(extraInput.value) || 0)); compute(); });
+
+  document.getElementById("btnAddDebt").addEventListener("click", function() {
+    debts.push({
+      name: document.getElementById("addDebtName").value.trim() || "New Debt",
+      balance: parseFloat(document.getElementById("addDebtBal").value) || 0,
+      apr: parseFloat(document.getElementById("addDebtApr").value) || 0,
+      minPay: parseFloat(document.getElementById("addDebtMin").value) || 0
+    });
+    document.getElementById("addDebtName").value = "";
+    document.getElementById("addDebtBal").value = "";
+    document.getElementById("addDebtApr").value = "";
+    document.getElementById("addDebtMin").value = "";
+    renderTable();
+  });
+
+  document.getElementById("btnResetDebts").addEventListener("click", function() {
+    debts = DEFAULTS.map(x => Object.assign({}, x));
+    extraInput.value = 300;
+    extraSlider.value = 300;
+    renderTable();
+  });
+
+  renderTable();
+})();
+</script>
+</body>
+</html>

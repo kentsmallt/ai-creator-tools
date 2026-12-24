@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027 Subscription Leak &amp; Annual Savings Calculator (Free)</title>
+<meta name="description" content="Audit recurring subscriptions in 2027, toggle Keep, Cut, or Downgrade, calculate immediate annual savings and 5-year 7% compound opportunity cost, and export a cancel checklist.">
+<link rel="canonical" href="https://kentsmallt.github.io/ai-creator-tools/subscription-leak-calculator/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AI Creator Tools Hub">
+<meta property="og:title" content="2027 Subscription Leak &amp; Annual Savings Calculator (Free)">
+<meta property="og:description" content="Spot hidden monthly and annual subscription leaks, compare Keep vs Cut vs Downgrade, and calculate your 5-year opportunity cost 100% locally in your browser.">
+<meta property="og:url" content="https://kentsmallt.github.io/ai-creator-tools/subscription-leak-calculator/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="2027 Subscription Leak &amp; Annual Savings Calculator">
+<meta name="twitter:description" content="Free client-side subscription audit tool: annual burn, immediate savings, 5-year 7% compound cost, and copyable cancel checklist.">
+<meta name="theme-color" content="#0b1020">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💧</text></svg>">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "2027 Subscription Leak & Annual Savings Calculator",
+  "url": "https://kentsmallt.github.io/ai-creator-tools/subscription-leak-calculator/",
+  "description": "Free 100% client-side calculator to audit recurring subscriptions, simulate Keep/Cut/Downgrade decisions, compute immediate annual savings and 5-year 7% compound opportunity cost, and generate a cancel checklist.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any (runs in the browser)",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+  "publisher": {"@type": "Organization", "name": "AI Creator Tools Hub", "url": "https://kentsmallt.github.io/ai-creator-tools/"}
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to audit your 2027 subscriptions and calculate 5-year savings",
+  "step": [
+    {"@type": "HowToStep", "name": "Review or add your recurring subscriptions", "text": "Edit the preloaded streaming, cloud storage, AI, gym, SaaS, and news subscriptions or add your own monthly and annual bills."},
+    {"@type": "HowToStep", "name": "Set each item to Keep, Cut, or Downgrade", "text": "Toggle Cut for unused subscriptions or Downgrade with a lower tier price to see instant monthly and annual savings."},
+    {"@type": "HowToStep", "name": "Inspect 5-year opportunity cost", "text": "Review what your annual savings would grow to over 5 years if invested at a 7% annual compound return."},
+    {"@type": "HowToStep", "name": "Copy or print your Cancel Checklist", "text": "Export a plain-text action list of every service to cancel or downgrade today."}
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How is the 5-year opportunity cost calculated?",
+      "acceptedAnswer": {"@type": "Answer", "text": "It uses the future value of an annual annuity at 7% compound annual return: Annual Savings multiplied by (((1.07^5) - 1) / 0.07), which equals roughly 5.75x one year of savings."}
+    },
+    {
+      "@type": "Question",
+      "name": "Does this subscription tracker connect to my bank or send data to a server?",
+      "acceptedAnswer": {"@type": "Answer", "text": "No. Everything runs 100% locally in your browser with zero bank logins, zero accounts, and zero server uploads."}
+    },
+    {
+      "@type": "Question",
+      "name": "Can I mix monthly and annual billing cycles?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Yes. Monthly items are multiplied by 12 for annual burn, and annual items are divided by 12 for normalized monthly burn."}
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "AI Creator Tools Hub", "item": "https://kentsmallt.github.io/ai-creator-tools/"},
+    {"@type": "ListItem", "position": 2, "name": "Subscription Leak Calculator", "item": "https://kentsmallt.github.io/ai-creator-tools/subscription-leak-calculator/"}
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site"><div class="nav"><a class="brand" href="../">🛠️ AI Creator Tools Hub</a><nav aria-label="Tools"><a href="../">Hub</a><a href="../subscription-leak-calculator/" aria-current="page">Subscription Leak</a><a href="../debt-snowball-vs-avalanche/">Debt Payoff</a><a href="../freelance-quarterly-tax-calculator/">Quarterly Tax</a><a href="../tiktok-youtube-caption-checker/">Caption CPS</a><a href="../shopify-discount-returns-profit/">Shopify Profit</a></nav></div></header>
+<main>
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../">Home</a> / <span>2027 Subscription Leak &amp; Annual Savings Calculator</span></nav>
+<div class="pill-note">100% Client-Side &middot; No Bank Login &middot; Instant Cancel Checklist</div>
+<h1>2027 Subscription Leak &amp; Annual Savings Calculator</h1>
+<p class="lead">Audit your monthly and annual subscriptions in two minutes. Toggle each service between <strong>Keep</strong>, <strong>Cut</strong>, and <strong>Downgrade</strong> to see your immediate annual savings, your <strong>5-year 7% compound opportunity cost</strong>, and a ready-to-execute cancel checklist.</p>
+
+<section aria-label="Summary Metrics">
+  <div class="kpi-grid">
+    <div class="kpi"><div class="k-label">Current Burn</div><div class="k-val" id="kpiCurrent">$0/mo</div><div class="k-sub" id="kpiCurrentYr">$0/yr</div></div>
+    <div class="kpi"><div class="k-label">New Spend</div><div class="k-val" id="kpiNew">$0/mo</div><div class="k-sub" id="kpiNewYr">$0/yr</div></div>
+    <div class="kpi"><div class="k-label">Immediate Annual Savings</div><div class="k-val ok" id="kpiSave">$0/yr</div><div class="k-sub" id="kpiSavePct">0% cut</div></div>
+    <div class="kpi"><div class="k-label">5-Year Opportunity Cost (7%)</div><div class="k-val" id="kpiFiveYr">$0</div><div class="k-sub">Compounded annually at 7%</div></div>
+  </div>
+</section>
+
+<section class="cols" aria-label="Subscription Audit Workspace">
+  <div class="card">
+    <h2>1. Your Subscriptions</h2>
+    <p class="small">Switch any row to <strong>Cut</strong> or <strong>Downgrade</strong> (and enter the new lower price). Prices stay 100% in your browser.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Service</th><th>Cycle</th><th>Price ($)</th><th>Action</th><th>New Price ($)</th><th></th></tr>
+        </thead>
+        <tbody id="subRows"></tbody>
+      </table>
+    </div>
+
+    <h3>Add Subscription</h3>
+    <div class="row">
+      <div><label for="addName">Service Name</label><input id="addName" type="text" placeholder="e.g., Figma Pro"></div>
+      <div><label for="addCycle">Billing Cycle</label><select id="addCycle"><option value="monthly">Monthly</option><option value="annual">Annual</option></select></div>
+    </div>
+    <div class="row">
+      <div><label for="addPrice">Current Price ($)</label><input id="addPrice" type="number" min="0" step="0.01" placeholder="15.00"></div>
+      <div><label for="addAction">Initial Action</label><select id="addAction"><option value="keep">Keep</option><option value="cut">Cut</option><option value="downgrade">Downgrade</option></select></div>
+      <div><label for="addNewPrice">Downgrade Price ($)</label><input id="addNewPrice" type="number" min="0" step="0.01" value="0"></div>
+    </div>
+    <div class="btn-group">
+      <button type="button" class="primary" id="btnAddSub">+ Add Subscription</button>
+      <button type="button" id="btnResetSubs">Reset Sample List</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>2. Cancel &amp; Downgrade Checklist</h2>
+    <p class="small">Copy this plain-text action list into your notes app or print it to knock out cancellations in one sitting.</p>
+    <pre id="checklistOut"></pre>
+    <div class="btn-group">
+      <button type="button" class="primary" id="btnCopyChecklist">Copy Checklist</button>
+      <button type="button" id="btnPrintChecklist">Print Checklist</button>
+    </div>
+    <p class="small" id="copyStatus" aria-live="polite"></p>
+
+    <div class="warnbox">
+      <strong>Next step:</strong> Redirect your monthly subscription savings straight into high-APR debt payoff using our <a href="../debt-snowball-vs-avalanche/">Debt Snowball vs Avalanche Calculator</a>.
+    </div>
+  </div>
+</section>
+
+<section class="cta" aria-label="Related Tools and Pro Kits">
+  <h2>Turn Savings Into Higher Margins &amp; Automated Income</h2>
+  <p>Explore our <a href="https://kentsmallt.github.io/devsecops-kits/kits/">6 Free Business &amp; Creator Calculators</a> or grab one-time-purchase playbooks and automation kits (zero recurring subscriptions) in our Gumroad store.</p>
+  <div class="btn-group">
+    <a class="btn primary" href="https://nutty230.gumroad.com/?utm_source=ai-creator-tools&amp;utm_medium=sub-leak" rel="noopener">Browse One-Time Pro Kits on Gumroad &rarr;</a>
+    <a class="btn" href="https://kentsmallt.github.io/devsecops-kits/kits/">Open 6 Business Calculators &rarr;</a>
+    <a class="btn" href="../debt-snowball-vs-avalanche/">Put Savings Toward Debt &rarr;</a>
+  </div>
+</section>
+
+<section class="faq" aria-label="Frequently Asked Questions">
+  <h2>Frequently Asked Questions</h2>
+  <details><summary>How is the 5-year opportunity cost computed?</summary><p>We compound your immediate annual savings at 7% per year for 5 years using the standard future value of an annuity formula: <code>Annual Savings &times; (((1.07^5) - 1) / 0.07)</code>.</p></details>
+  <details><summary>How should I handle annual renewals?</summary><p>Choose <strong>Annual</strong> in the billing cycle dropdown and enter the full yearly charge. The calculator normalizes it to a monthly equivalent while keeping the exact annual savings figure.</p></details>
+  <details><summary>Is any of my financial data uploaded?</summary><p>Never. All calculations happen inside your browser tab with zero network requests.</p></details>
+</section>
+</main>
+<footer>Free, 100% client-side tools &middot; <a href="../">All 16 Tools</a> &middot; <a href="../llms.txt">llms.txt</a> &middot; <a href="https://nutty230.gumroad.com/?utm_source=ai-creator-tools&amp;utm_medium=footer" rel="noopener">Pro Kits on Gumroad</a></footer>
+
+<script>
+(function(){
+  const DEFAULTS = [
+    { name: "Streaming Bundle (4K)", cycle: "monthly", price: 24.99, action: "downgrade", newPrice: 9.99 },
+    { name: "Cloud Storage (2TB)", cycle: "monthly", price: 9.99, action: "keep", newPrice: 2.99 },
+    { name: "AI Assistant Pro #2", cycle: "monthly", price: 20.00, action: "cut", newPrice: 0 },
+    { name: "Gym Membership", cycle: "monthly", price: 49.00, action: "keep", newPrice: 25.00 },
+    { name: "Unused SaaS / Design Tool", cycle: "monthly", price: 29.00, action: "cut", newPrice: 0 },
+    { name: "Digital News & Apps", cycle: "annual", price: 120.00, action: "cut", newPrice: 0 }
+  ];
+  let items = DEFAULTS.map(x => Object.assign({}, x));
+
+  const tbody = document.getElementById("subRows");
+  const fmt = n => "$" + (Number(n) || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+  function annualize(price, cycle) {
+    const p = Math.max(0, Number(price) || 0);
+    return cycle === "annual" ? p : p * 12;
+  }
+
+  function render() {
+    tbody.innerHTML = "";
+    let curYr = 0, newYr = 0;
+    const cuts = [], downs = [];
+
+    items.forEach((item, idx) => {
+      const aCur = annualize(item.price, item.cycle);
+      let aNew = aCur;
+      if (item.action === "cut") aNew = 0;
+      else if (item.action === "downgrade") aNew = Math.min(aCur, annualize(item.newPrice, item.cycle));
+      curYr += aCur;
+      newYr += aNew;
+      if (item.action === "cut") cuts.push({ name: item.name, savedYr: aCur });
+      if (item.action === "downgrade") downs.push({ name: item.name, savedYr: Math.max(0, aCur - aNew), to: item.newPrice, cycle: item.cycle });
+
+      const tr = document.createElement("tr");
+      tr.innerHTML =
+        '<td><input type="text" data-k="name" data-i="' + idx + '" value="' + escapeAttr(item.name) + '" aria-label="Service name"></td>' +
+        '<td><select data-k="cycle" data-i="' + idx + '" aria-label="Billing cycle"><option value="monthly"' + (item.cycle === "monthly" ? " selected" : "") + '>Monthly</option><option value="annual"' + (item.cycle === "annual" ? " selected" : "") + '>Annual</option></select></td>' +
+        '<td><input type="number" min="0" step="0.01" data-k="price" data-i="' + idx + '" value="' + item.price + '" aria-label="Current price"></td>' +
+        '<td><select data-k="action" data-i="' + idx + '" aria-label="Action"><option value="keep"' + (item.action === "keep" ? " selected" : "") + '>Keep</option><option value="cut"' + (item.action === "cut" ? " selected" : "") + '>Cut</option><option value="downgrade"' + (item.action === "downgrade" ? " selected" : "") + '>Downgrade</option></select></td>' +
+        '<td><input type="number" min="0" step="0.01" data-k="newPrice" data-i="' + idx + '" value="' + item.newPrice + '"' + (item.action !== "downgrade" ? " disabled" : "") + ' aria-label="Downgrade price"></td>' +
+        '<td><button type="button" class="btn-sm" data-del="' + idx + '" aria-label="Remove row">&times;</button></td>';
+      tbody.appendChild(tr);
+    });
+
+    const saveYr = Math.max(0, curYr - newYr);
+    const savePct = curYr > 0 ? (saveYr / curYr) * 100 : 0;
+    const fvFactor = (Math.pow(1.07, 5) - 1) / 0.07;
+    const fiveYr = saveYr * fvFactor;
+
+    document.getElementById("kpiCurrent").textContent = fmt(curYr / 12) + "/mo";
+    document.getElementById("kpiCurrentYr").textContent = fmt(curYr) + "/yr";
+    document.getElementById("kpiNew").textContent = fmt(newYr / 12) + "/mo";
+    document.getElementById("kpiNewYr").textContent = fmt(newYr) + "/yr";
+    document.getElementById("kpiSave").textContent = fmt(saveYr) + "/yr";
+    document.getElementById("kpiSavePct").textContent = savePct.toFixed(1) + "% reduction (" + fmt(saveYr / 12) + "/mo)";
+    document.getElementById("kpiFiveYr").textContent = fmt(fiveYr);
+
+    const lines = [
+      "2027 SUBSCRIPTION LEAK CANCEL CHECKLIST",
+      "=======================================",
+      "Current Burn: " + fmt(curYr / 12) + "/mo (" + fmt(curYr) + "/yr)",
+      "New Spend:    " + fmt(newYr / 12) + "/mo (" + fmt(newYr) + "/yr)",
+      "Annual Saved: " + fmt(saveYr) + "/yr (" + savePct.toFixed(1) + "%)",
+      "5-Yr @ 7%:    " + fmt(fiveYr),
+      ""
+    ];
+    if (cuts.length) {
+      lines.push("CANCEL IMMEDIATELY (" + cuts.length + "):");
+      cuts.forEach(c => lines.push("  [ ] Cancel " + c.name + "  -> saves " + fmt(c.savedYr) + "/yr"));
+      lines.push("");
+    }
+    if (downs.length) {
+      lines.push("DOWNGRADE TIER (" + downs.length + "):");
+      downs.forEach(d => lines.push("  [ ] Downgrade " + d.name + " to " + fmt(d.to) + "/" + (d.cycle === "annual" ? "yr" : "mo") + "  -> saves " + fmt(d.savedYr) + "/yr"));
+      lines.push("");
+    }
+    if (!cuts.length && !downs.length) {
+      lines.push("No items marked Cut or Downgrade yet. Toggle any row on the left to build your checklist.");
+    }
+    document.getElementById("checklistOut").textContent = lines.join("\n");
+  }
+
+  function escapeAttr(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
+  tbody.addEventListener("input", function(e) {
+    const t = e.target;
+    const i = Number(t.getAttribute("data-i"));
+    const k = t.getAttribute("data-k");
+    if (!k || Number.isNaN(i) || !items[i]) return;
+    items[i][k] = (k === "price" || k === "newPrice") ? (parseFloat(t.value) || 0) : t.value;
+    if (k === "action" || k === "cycle") render();
+    else updateSummaryOnly();
+  });
+
+  tbody.addEventListener("change", function(e) {
+    const t = e.target;
+    const i = Number(t.getAttribute("data-i"));
+    const k = t.getAttribute("data-k");
+    if (!k || Number.isNaN(i) || !items[i]) return;
+    items[i][k] = (k === "price" || k === "newPrice") ? (parseFloat(t.value) || 0) : t.value;
+    render();
+  });
+
+  tbody.addEventListener("click", function(e) {
+    const del = e.target.getAttribute("data-del");
+    if (del !== null) {
+      items.splice(Number(del), 1);
+      render();
+    }
+  });
+
+  function updateSummaryOnly() {
+    let curYr = 0, newYr = 0;
+    const cuts = [], downs = [];
+    items.forEach(item => {
+      const aCur = annualize(item.price, item.cycle);
+      let aNew = aCur;
+      if (item.action === "cut") aNew = 0;
+      else if (item.action === "downgrade") aNew = Math.min(aCur, annualize(item.newPrice, item.cycle));
+      curYr += aCur; newYr += aNew;
+      if (item.action === "cut") cuts.push({ name: item.name, savedYr: aCur });
+      if (item.action === "downgrade") downs.push({ name: item.name, savedYr: Math.max(0, aCur - aNew), to: item.newPrice, cycle: item.cycle });
+    });
+    const saveYr = Math.max(0, curYr - newYr);
+    const savePct = curYr > 0 ? (saveYr / curYr) * 100 : 0;
+    const fiveYr = saveYr * ((Math.pow(1.07, 5) - 1) / 0.07);
+    document.getElementById("kpiCurrent").textContent = fmt(curYr / 12) + "/mo";
+    document.getElementById("kpiCurrentYr").textContent = fmt(curYr) + "/yr";
+    document.getElementById("kpiNew").textContent = fmt(newYr / 12) + "/mo";
+    document.getElementById("kpiNewYr").textContent = fmt(newYr) + "/yr";
+    document.getElementById("kpiSave").textContent = fmt(saveYr) + "/yr";
+    document.getElementById("kpiSavePct").textContent = savePct.toFixed(1) + "% reduction (" + fmt(saveYr / 12) + "/mo)";
+    document.getElementById("kpiFiveYr").textContent = fmt(fiveYr);
+  }
+
+  document.getElementById("btnAddSub").addEventListener("click", function() {
+    const name = document.getElementById("addName").value.trim() || "New Subscription";
+    const cycle = document.getElementById("addCycle").value;
+    const price = parseFloat(document.getElementById("addPrice").value) || 0;
+    const action = document.getElementById("addAction").value;
+    const newPrice = parseFloat(document.getElementById("addNewPrice").value) || 0;
+    items.push({ name, cycle, price, action, newPrice });
+    document.getElementById("addName").value = "";
+    document.getElementById("addPrice").value = "";
+    render();
+  });
+
+  document.getElementById("btnResetSubs").addEventListener("click", function() {
+    items = DEFAULTS.map(x => Object.assign({}, x));
+    render();
+  });
+
+  document.getElementById("btnCopyChecklist").addEventListener("click", function() {
+    const txt = document.getElementById("checklistOut").textContent;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(() => {
+        document.getElementById("copyStatus").textContent = "Checklist copied to clipboard.";
+      }).catch(() => {
+        document.getElementById("copyStatus").textContent = "Copy blocked by browser; select text manually.";
+      });
+    } else {
+      document.getElementById("copyStatus").textContent = "Select and copy the checklist text above.";
+    }
+  });
+
+  document.getElementById("btnPrintChecklist").addEventListener("click", function() {
+    window.print();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
