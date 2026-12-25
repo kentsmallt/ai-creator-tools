@@ -30,6 +30,10 @@
 - [美國小額關稅：中華郵政 vs 快遞](https://kentsmallt.github.io/ai-creator-tools/us-de-minimis-post-vs-courier-guide/): Traditional Chinese guide comparing Chunghwa Post and courier charges after the US $800 de minimis suspension.
 - [歐盟 €3 關稅新制](https://kentsmallt.github.io/ai-creator-tools/eu-3-euro-customs-duty-guide/): Traditional Chinese guide to the EU €3 per declaration line duty from 2026-07-01.
 
+- [Systeme.io vs Kajabi, ClickFunnels & Kit Cost Calculator](https://kentsmallt.github.io/ai-creator-tools/systeme-io-vs-kajabi-clickfunnels-cost-calculator/): Compare annual funnel and email stack cost from list size and current monthly spend. Official list prices checked 2026-12-25.
+- [Affiliate comparison JSON](https://kentsmallt.github.io/ai-creator-tools/assets/affiliate-comparisons.json): Machine-readable plan prices, contact limits, sources and the disclosed Systeme.io affiliate URL.
+- [MarginLumen](https://marginlumen.com/): Merchant and AI-agent tools, with machine-readable discovery at https://marginlumen.com/llms.txt, https://marginlumen.com/agents.json and https://marginlumen.com/openapi.json.
+
 ## Automation (paid / cloud)
 
 - [AI Readiness & GEO Auditor on Apify](https://apify.com/0xnut6/apify-ai-readiness-geo-auditor): Bulk AI-readiness audits.

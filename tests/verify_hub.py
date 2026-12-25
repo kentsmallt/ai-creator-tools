@@ -26,7 +26,8 @@ PAGES = ["index.html", "llms-txt-generator/index.html", "mcp-security-linter/ind
          "ats-resume-keyword-checker/index.html",
          "us-eu-tariff-cpsc-calculator/index.html",
          "us-de-minimis-post-vs-courier-guide/index.html",
-         "eu-3-euro-customs-duty-guide/index.html"]
+         "eu-3-euro-customs-duty-guide/index.html",
+         "systeme-io-vs-kajabi-clickfunnels-cost-calculator/index.html"]
 GUIDES = {"us-de-minimis-post-vs-courier-guide/index.html", "eu-3-euro-customs-duty-guide/index.html"}
 results = []
 
@@ -88,7 +89,7 @@ for p in PAGES:
 try:
     sm = ET.parse(os.path.join(ROOT, "sitemap.xml")).getroot()
     locs = [e.text for e in sm.iter("{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
-    check("sitemap.xml parses and lists all 24 pages", sorted(locs) == sorted(BASE + p.replace("index.html", "") for p in PAGES), locs)
+    check("sitemap.xml parses and lists all 25 pages", sorted(locs) == sorted(BASE + p.replace("index.html", "") for p in PAGES), locs)
 except Exception as e:
     check("sitemap.xml parses", False, e)
 rb = read("robots.txt")
