@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Print-on-Demand Profit &amp; Pricing Calculator: Break-Even Price (Free)</title>
+<meta name="description" content="Free print-on-demand profit calculator for t-shirt, hoodie, mug and poster sellers. See profit per order, margin, break-even price, and the price you need for a target margin.">
+<link rel="canonical" href="https://kentsmallt.github.io/ai-creator-tools/print-on-demand-profit-calculator/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AI Creator Tools Hub">
+<meta property="og:title" content="Print-on-Demand Profit &amp; Pricing Calculator: Break-Even Price (Free)">
+<meta property="og:description" content="Calculate print-on-demand profit after base cost, shipping, marketplace, payment and ad fees, plus break-even price and target-margin price.">
+<meta property="og:url" content="https://kentsmallt.github.io/ai-creator-tools/print-on-demand-profit-calculator/">
+<meta property="og:image" content="https://kentsmallt.github.io/ai-creator-tools/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI Creator Tools Hub: free client-side calculators and micro-tools for creators, ecommerce and Etsy sellers, and freelancers">
+<meta name="twitter:image" content="https://kentsmallt.github.io/ai-creator-tools/assets/og-cover.png">
+<meta name="twitter:image:alt" content="AI Creator Tools Hub: free client-side calculators and micro-tools for creators, ecommerce and Etsy sellers, and freelancers">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Print-on-Demand Profit &amp; Pricing Calculator (Free)">
+<meta name="twitter:description" content="Free POD profit and pricing calculator with break-even price, target-margin price and discount table. 100% client-side.">
+<meta name="theme-color" content="#0b1020">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👕</text></svg>">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Print-on-Demand Profit & Pricing Calculator",
+  "url": "https://kentsmallt.github.io/ai-creator-tools/print-on-demand-profit-calculator/",
+  "description": "Free client-side print-on-demand profit and pricing calculator: profit per order, margin, break-even retail price, target-margin price, and discount sensitivity.",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any (runs in the browser)",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "publisher": { "@type": "Organization", "name": "AI Creator Tools Hub", "url": "https://kentsmallt.github.io/ai-creator-tools/" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to calculate print-on-demand profit and price",
+  "step": [
+    {"@type": "HowToStep", "name": "Enter retail price and shipping charged", "text": "Input your retail price, the shipping you charge the customer, quantity, and any discount."},
+    {"@type": "HowToStep", "name": "Add print provider costs", "text": "Enter the print-on-demand base cost per item and the shipping cost your print provider charges you."},
+    {"@type": "HowToStep", "name": "Add platform, payment and ad fees", "text": "Enter your sales channel fee, payment processing percentage and fixed fee, and ad spend per order. Copy the rates from your own seller account."},
+    {"@type": "HowToStep", "name": "Read profit, break-even and target price", "text": "Check profit and margin per order, the break-even retail price, and the retail price needed to reach your target margin."}
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "How is print-on-demand profit per order calculated?", "acceptedAnswer": {"@type": "Answer", "text": "Order revenue is the retail price after discount times quantity, plus shipping charged to the customer. Profit subtracts the print provider base cost, the shipping you pay the provider, sales channel fees, payment processing, and ad spend per order."}},
+    {"@type": "Question", "name": "What is the break-even retail price?", "acceptedAnswer": {"@type": "Answer", "text": "It is the lowest retail price where profit per order is zero after the discount, all percentage fees, fixed fees, base cost, provider shipping, and ad spend."}},
+    {"@type": "Question", "name": "How do I price for a target profit margin?", "acceptedAnswer": {"@type": "Answer", "text": "The calculator solves for the retail price where profit divided by order revenue equals your target margin, after the discount and all costs and fees."}},
+    {"@type": "Question", "name": "Are the default costs and fees official rates?", "acceptedAnswer": {"@type": "Answer", "text": "No. Defaults are editable example values. Print provider base costs, shipping, and marketplace or payment fees vary by product, country, and plan, so use the numbers from your own print provider and sales channel."}},
+    {"@type": "Question", "name": "Is my data uploaded anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. Every calculation runs locally in your browser with no backend requests."}}
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "AI Creator Tools Hub", "item": "https://kentsmallt.github.io/ai-creator-tools/"},
+    {"@type": "ListItem", "position": 2, "name": "Print-on-Demand Profit & Pricing Calculator", "item": "https://kentsmallt.github.io/ai-creator-tools/print-on-demand-profit-calculator/"}
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site"><div class="nav"><a class="brand" href="../">🛠️ AI Creator Tools Hub</a><nav aria-label="Tools"><a href="../">Hub</a><a href="../print-on-demand-profit-calculator/" aria-current="page">POD Profit</a><a href="../etsy-fee-profit-calculator/">Etsy Fees</a><a href="../shopify-margin-calc/">Margin Calc</a><a href="../shopify-discount-returns-profit/">Discount &amp; Returns</a></nav></div></header>
+<main>
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../">Home</a> / <span>Print-on-Demand Profit &amp; Pricing Calculator</span></nav>
+<div class="pill-note">100% Client-Side · Free · No Signup · Your Numbers Stay in Your Browser</div>
+<h1>Print-on-Demand Profit &amp; Pricing Calculator</h1>
+<p class="lead">Selling t-shirts, hoodies, mugs or posters through a print-on-demand provider? See your real profit and margin per order, the lowest retail price that breaks even, and the price you need to hit your target margin.</p>
+
+<section class="cols" aria-label="Calculator">
+  <div class="card">
+    <h2>1. Price, Provider Cost &amp; Fees</h2>
+    <div class="row">
+      <div><label for="price">Retail Price ($ per item)</label><input id="price" type="number" step="0.01" min="0" value="27"></div>
+      <div><label for="qty">Quantity per Order</label><input id="qty" type="number" step="1" min="1" value="1"></div>
+    </div>
+    <div class="row">
+      <div><label for="shipCharged">Shipping Charged to Customer ($)</label><input id="shipCharged" type="number" step="0.01" min="0" value="4.99"></div>
+      <div><label for="discountPct">Discount (%)</label><input id="discountPct" type="number" step="0.5" min="0" max="95" value="0"></div>
+    </div>
+    <div class="row">
+      <div><label for="baseCost">POD Base Cost ($ per item)</label><input id="baseCost" type="number" step="0.01" min="0" value="11.50"></div>
+      <div><label for="shipCost">Provider Shipping You Pay ($ per order)</label><input id="shipCost" type="number" step="0.01" min="0" value="4.75"></div>
+    </div>
+    <div class="row">
+      <div><label for="channelPct">Sales Channel / Marketplace Fee (%)</label><input id="channelPct" type="number" step="0.1" min="0" max="50" value="6.5"></div>
+      <div><label for="channelFixed">Channel Fixed Fee ($ per item)</label><input id="channelFixed" type="number" step="0.01" min="0" value="0.20"></div>
+    </div>
+    <div class="row">
+      <div><label for="procPct">Payment Processing (%)</label><input id="procPct" type="number" step="0.1" min="0" max="50" value="3"></div>
+      <div><label for="procFixed">Payment Fixed Fee ($ per order)</label><input id="procFixed" type="number" step="0.01" min="0" value="0.25"></div>
+    </div>
+    <div class="row">
+      <div><label for="adCost">Ad Spend per Order ($)</label><input id="adCost" type="number" step="0.01" min="0" value="3"></div>
+      <div><label for="targetMargin">Target Profit Margin (%)</label><input id="targetMargin" type="number" step="1" min="0" max="90" value="25"></div>
+    </div>
+    <p class="small">Defaults are editable example values, not official rates. Base cost, provider shipping, and channel or payment fees vary by product, country and plan, so use the numbers from your own print provider and sales channel.</p>
+    <div class="btn-group">
+      <button type="button" class="btn-sm" data-preset="tee">T-shirt</button>
+      <button type="button" class="btn-sm" data-preset="hoodie">Hoodie</button>
+      <button type="button" class="btn-sm" data-preset="mug">Mug</button>
+      <button type="button" class="btn-sm" data-preset="poster">Poster</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>2. Profit &amp; Pricing Output</h2>
+    <div class="kpi-grid">
+      <div class="kpi"><div class="k-label">Order Revenue</div><div class="k-val" id="outRevenue">$0.00</div><div class="k-sub" id="outDiscount">No discount</div></div>
+      <div class="kpi"><div class="k-label">Total Fees</div><div class="k-val" id="outFees">$0.00</div><div class="k-sub" id="outFeeShare">0% of revenue</div></div>
+      <div class="kpi"><div class="k-label">Net Profit / Order</div><div class="k-val" id="outProfit">$0.00</div><div class="k-sub" id="outProfitItem">Per item: $0.00</div></div>
+      <div class="kpi"><div class="k-label">Profit Margin</div><div class="k-val" id="outMargin">0%</div><div class="k-sub" id="outProvider">Provider cost: $0.00</div></div>
+    </div>
+    <div class="warnbox"><strong>Break-Even Retail Price:</strong> <span id="outBreakEven"></span></div>
+    <div class="warnbox"><strong>Price for Target Margin:</strong> <span id="outTarget"></span></div>
+    <div class="table-wrap" aria-label="Cost breakdown">
+      <table>
+        <thead><tr><th>Line Item</th><th>Per Order ($)</th><th>% of Revenue</th></tr></thead>
+        <tbody id="breakdownBody"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="card" style="margin-top:20px">
+  <h2>3. Discount Sensitivity</h2>
+  <p class="small">Profit per order and margin at 0%, 10%, 20% and 30% off, using your current costs, fees and ad spend.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Discount</th><th>Order Revenue</th><th>Total Fees</th><th>Net Profit</th><th>Margin</th></tr></thead>
+      <tbody id="discountBody"></tbody>
+    </table>
+  </div>
+</section>
+
+<aside class="cta">
+  <h2>Track Profit Across Every POD Design and SKU</h2>
+  <p>This calculator prices one order at a time. The <strong>E-Commerce Profit &amp; CRO Command Kit ($19 one-time)</strong> adds a multi-SKU profit spreadsheet, a break-even ROAS tracker and a 40-point conversion rate optimization scorecard for Shopify and marketplace stores. No monthly subscription.</p>
+  <div class="row" style="justify-content:flex-start">
+    <a class="btn primary" href="https://nutty230.gumroad.com/l/ecommerce-profit-cro-kit?utm_source=ai-creator-tools&amp;utm_medium=print-on-demand-profit-calculator" rel="noopener">Get E-Commerce Profit &amp; CRO Kit ($19) →</a>
+    <a class="btn" href="../etsy-fee-profit-calculator/">Etsy Fee &amp; Profit Calculator</a>
+    <a class="btn" href="../shopify-margin-calc/">Shopify Margin Calculator</a>
+  </div>
+</aside>
+
+<section class="faq">
+  <h2>Frequently Asked Questions</h2>
+  <details><summary>How is print-on-demand profit per order calculated?</summary><p>Order revenue is the retail price after discount times quantity, plus shipping charged to the customer. Profit subtracts the print provider base cost, the shipping you pay the provider, sales channel fees, payment processing, and ad spend per order.</p></details>
+  <details><summary>What is the break-even retail price?</summary><p>It is the lowest retail price where profit per order is zero after the discount, all percentage fees, fixed fees, base cost, provider shipping, and ad spend.</p></details>
+  <details><summary>How do I price for a target profit margin?</summary><p>The calculator solves for the retail price where profit divided by order revenue equals your target margin, after the discount and all costs and fees.</p></details>
+  <details><summary>Are the default costs and fees official rates?</summary><p>No. Defaults are editable example values. Print provider base costs, shipping, and marketplace or payment fees vary by product, country, and plan, so use the numbers from your own print provider and sales channel.</p></details>
+  <details><summary>Is my data uploaded anywhere?</summary><p>No. Every calculation runs locally in your browser with no backend requests.</p></details>
+</section>
+
+<section aria-label="Related Tools">
+  <h2>More Free Tools</h2>
+  <div class="grid">
+    <article class="card"><h3><a href="../etsy-fee-profit-calculator/">Etsy Fee &amp; Profit Calculator</a></h3><p>Etsy fees, net profit, and break-even price per sale for handmade, POD and digital sellers.</p></article>
+    <article class="card"><h3><a href="../shopify-margin-calc/">Shopify Margin &amp; Price-Drop Simulator</a></h3><p>True net margin after COGS, fees, shipping, ads and refunds.</p></article>
+    <article class="card"><h3><a href="../shopify-discount-returns-profit/">Shopify Discount &amp; Returns Profit Calculator</a></h3><p>True net profit and break-even ROAS after promo codes and returns.</p></article>
+  </div>
+</section>
+</main>
+<footer>Free, 100% client-side tools: nothing you paste or upload leaves your browser. · <a href="../llms.txt">llms.txt</a> · <a href="https://nutty230.gumroad.com/?utm_source=ai-creator-tools&amp;utm_medium=footer" rel="noopener">Pro bundles on Gumroad</a></footer>
+
+<script>
+(function () {
+  "use strict";
+  function num(id) { var v = parseFloat(document.getElementById(id).value); return isFinite(v) && v >= 0 ? v : 0; }
+  function fmtUsd(v) { return (v < 0 ? "-$" : "$") + Math.abs(v).toFixed(2); }
+  function fmtPct(v) { return (isFinite(v) ? v.toFixed(1) : "0.0") + "%"; }
+  function readInputs() {
+    return {
+      price: num("price"), qty: Math.max(1, Math.round(num("qty")) || 1),
+      shipCharged: num("shipCharged"), discountPct: Math.min(num("discountPct"), 95),
+      baseCost: num("baseCost"), shipCost: num("shipCost"),
+      channelPct: num("channelPct") / 100, channelFixed: num("channelFixed"),
+      procPct: num("procPct") / 100, procFixed: num("procFixed"),
+      adCost: num("adCost"), targetMargin: Math.min(num("targetMargin"), 95) / 100
+    };
+  }
+  function calc(p, discPct) {
+    var d = Math.min(discPct, 95) / 100;
+    var revenue = p.price * p.qty * (1 - d) + p.shipCharged;
+    var channel = p.channelPct * revenue + p.channelFixed * p.qty;
+    var proc = revenue > 0 ? p.procPct * revenue + p.procFixed : 0;
+    var fees = channel + proc;
+    var provider = p.baseCost * p.qty + p.shipCost;
+    var profit = revenue - fees - provider - p.adCost;
+    return { revenue: revenue, channel: channel, proc: proc, fees: fees, provider: provider, profit: profit, margin: revenue > 0 ? profit / revenue * 100 : 0 };
+  }
+  // Solve revenue R where R - pct*R - fixedFees - provider - ads = marginTarget * R
+  function priceForMargin(p, m) {
+    var pct = p.channelPct + p.procPct;
+    var denom = 1 - pct - m;
+    if (denom <= 0) return Infinity;
+    var fixed = p.channelFixed * p.qty + p.procFixed + p.baseCost * p.qty + p.shipCost + p.adCost;
+    var revenueNeeded = fixed / denom;
+    var d = Math.min(p.discountPct, 95) / 100;
+    return Math.max(0, (revenueNeeded - p.shipCharged) / (p.qty * (1 - d)));
+  }
+  function render() {
+    var p = readInputs();
+    var c = calc(p, p.discountPct);
+    document.getElementById("outRevenue").textContent = fmtUsd(c.revenue);
+    document.getElementById("outDiscount").textContent = p.discountPct > 0 ? p.discountPct.toFixed(1) + "% off retail price" : "No discount";
+    document.getElementById("outFees").textContent = fmtUsd(c.fees);
+    document.getElementById("outFeeShare").textContent = (c.revenue > 0 ? (c.fees / c.revenue * 100).toFixed(1) : "0.0") + "% of revenue";
+    var pr = document.getElementById("outProfit");
+    pr.textContent = fmtUsd(c.profit); pr.className = "k-val " + (c.profit >= 0 ? "ok" : "bad");
+    document.getElementById("outProfitItem").textContent = "Per item: " + fmtUsd(c.profit / p.qty);
+    var m = document.getElementById("outMargin");
+    m.textContent = fmtPct(c.margin); m.className = "k-val " + (c.margin >= p.targetMargin * 100 ? "ok" : (c.margin < 0 ? "bad" : ""));
+    document.getElementById("outProvider").textContent = "Provider cost: " + fmtUsd(c.provider);
+    var be = priceForMargin(p, 0);
+    document.getElementById("outBreakEven").textContent = !isFinite(be) ? "Percentage fees reach 100% of revenue, so no price breaks even." :
+      fmtUsd(be) + " per item. Your price of " + fmtUsd(p.price) + " is " + fmtUsd(Math.abs(p.price - be)) + (p.price >= be ? " above" : " below") + " break-even.";
+    var tp = priceForMargin(p, p.targetMargin);
+    document.getElementById("outTarget").textContent = !isFinite(tp) ? "Fees plus target margin reach 100% of revenue, so no price reaches this margin." :
+      fmtUsd(tp) + " per item for a " + (p.targetMargin * 100).toFixed(0) + "% margin" + (p.discountPct > 0 ? " after your " + p.discountPct.toFixed(1) + "% discount" : "") + ".";
+    var rows = [["Order Revenue", c.revenue], ["Sales Channel Fee", -c.channel], ["Payment Processing", -c.proc], ["POD Base Cost", -p.baseCost * p.qty], ["Provider Shipping", -p.shipCost], ["Ad Spend", -p.adCost], ["Net Profit / Order", c.profit]];
+    document.getElementById("breakdownBody").innerHTML = rows.map(function (r, i) {
+      if (r[0] === "Ad Spend" && r[1] === 0) return "";
+      var share = c.revenue > 0 ? r[1] / c.revenue * 100 : 0;
+      var last = i === rows.length - 1;
+      var cls = last ? (r[1] >= 0 ? "ok" : "bad") : "";
+      var tag = last ? "strong" : "span";
+      return "<tr><td><" + tag + ">" + r[0] + "</" + tag + "></td><td class='" + cls + "'><" + tag + ">" + fmtUsd(r[1]) + "</" + tag + "></td><td>" + fmtPct(share) + "</td></tr>";
+    }).join("");
+    document.getElementById("discountBody").innerHTML = [0, 10, 20, 30].map(function (dd) {
+      var s = calc(p, dd);
+      var cls = s.profit >= 0 ? "ok" : "bad";
+      var mark = Math.abs(dd - p.discountPct) < 0.001 ? " (current)" : "";
+      return "<tr><td><strong>" + dd + "% off" + mark + "</strong></td><td>" + fmtUsd(s.revenue) + "</td><td>" + fmtUsd(s.fees) + "</td><td><strong class='" + cls + "'>" + fmtUsd(s.profit) + "</strong></td><td>" + fmtPct(s.margin) + "</td></tr>";
+    }).join("");
+  }
+  var presets = {
+    tee:    { price: 27, qty: 1, shipCharged: 4.99, discountPct: 0, baseCost: 11.50, shipCost: 4.75, channelPct: 6.5, channelFixed: 0.20, procPct: 3, procFixed: 0.25, adCost: 3, targetMargin: 25 },
+    hoodie: { price: 45, qty: 1, shipCharged: 6.99, discountPct: 0, baseCost: 24, shipCost: 7.5, channelPct: 6.5, channelFixed: 0.20, procPct: 3, procFixed: 0.25, adCost: 5, targetMargin: 25 },
+    mug:    { price: 18, qty: 1, shipCharged: 5.99, discountPct: 0, baseCost: 7.5, shipCost: 6.5, channelPct: 6.5, channelFixed: 0.20, procPct: 3, procFixed: 0.25, adCost: 2, targetMargin: 25 },
+    poster: { price: 24, qty: 1, shipCharged: 5.49, discountPct: 0, baseCost: 9, shipCost: 5.5, channelPct: 6.5, channelFixed: 0.20, procPct: 3, procFixed: 0.25, adCost: 2, targetMargin: 30 }
+  };
+  document.querySelectorAll("input, select").forEach(function (el) { el.addEventListener("input", render); el.addEventListener("change", render); });
+  document.querySelectorAll("button[data-preset]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var pr = presets[btn.getAttribute("data-preset")];
+      if (!pr) return;
+      Object.keys(pr).forEach(function (k) { document.getElementById(k).value = pr[k]; });
+      render();
+    });
+  });
+  render();
+})();
+</script>
+</body>
+</html>

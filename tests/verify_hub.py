@@ -19,7 +19,9 @@ PAGES = ["index.html", "llms-txt-generator/index.html", "mcp-security-linter/ind
          "freelance-quarterly-tax-calculator/index.html", "apify-vs-saas-scraper-cost/index.html",
          "subscription-leak-calculator/index.html", "debt-snowball-vs-avalanche/index.html",
          "tiktok-youtube-caption-checker/index.html",
-         "etsy-fee-profit-calculator/index.html"]
+         "sponsorship-rate-calculator/index.html",
+         "etsy-fee-profit-calculator/index.html",
+         "print-on-demand-profit-calculator/index.html"]
 results = []
 
 def check(name, cond, detail=""):

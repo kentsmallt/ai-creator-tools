@@ -20,7 +20,10 @@
 - [2027 Subscription Leak & Annual Savings Calculator](https://kentsmallt.github.io/ai-creator-tools/subscription-leak-calculator/): Audit recurring monthly/annual subscriptions with Keep/Cut/Downgrade toggles, 5-year 7% compound opportunity cost, and a Cancel Checklist.
 - [Debt Snowball vs Avalanche Payoff Calculator](https://kentsmallt.github.io/ai-creator-tools/debt-snowball-vs-avalanche/): Month-by-month amortization comparison of smallest-balance-first vs highest-APR-first debt payoff timelines and exact interest saved.
 - [TikTok & YouTube Shorts Caption CPS & Hook Checker](https://kentsmallt.github.io/ai-creator-tools/tiktok-youtube-caption-checker/): Measure caption Characters Per Second (CPS), first-3-second hook strength, filler openers, and 9:16 mobile line-wrap limits.
+
+- [2027 Creator & UGC Sponsorship Rate & Usage Rights Calculator](https://kentsmallt.github.io/ai-creator-tools/sponsorship-rate-calculator/): Calculate creator and UGC sponsorship floor, market, and +20% anchor quotes with itemized paid usage rights, Spark Ads whitelisting, and category exclusivity.
 - [Etsy Fee & Profit Calculator + Break-Even Price](https://kentsmallt.github.io/ai-creator-tools/etsy-fee-profit-calculator/): Etsy listing, transaction, payment processing and Offsite Ads fees per sale, net profit and margin, break-even item price, and discount sensitivity for handmade, POD and digital sellers.
+- [Print-on-Demand Profit & Pricing Calculator](https://kentsmallt.github.io/ai-creator-tools/print-on-demand-profit-calculator/): POD profit and margin per order after base cost, provider shipping, channel, payment and ad fees, with break-even price and target-margin price.
 
 ## Automation (paid / cloud)
 
