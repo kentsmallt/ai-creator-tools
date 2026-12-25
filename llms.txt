@@ -59,3 +59,9 @@
 - [Shorts Studio MCP](https://kentsmallt.github.io/shorts-studio-mcp/): Local Python FFmpeg MCP server for 9:16 Shorts/TikTok/Reels automation.
 - [RivalBrief](https://kentsmallt.github.io/rivalbrief/): Free competitor landing-page comparison and Markdown battlecard generator.
 - [Apify n8n Automation Templates](https://kentsmallt.github.io/apify-n8n-templates/): Five free, ready-to-import n8n JSON workflows for 0xnut6 Pay-Per-Event Apify Actors.
+
+## Fixed-Price Services (MarginLumen, 24–48h Turnaround)
+- Services Hub: https://marginlumen.com/services/
+- $79 USD: n8n Workflow Fix or 2-App Automation Setup (24h)
+- $99 USD: 1,000-Lead Email DNS/MX/SPF/DMARC Hygiene & Risk Audit (24h)
+- $149 USD: Shopify True Net Margin + 3-Competitor Pricing Snapshot (48h)
