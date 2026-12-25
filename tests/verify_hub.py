@@ -23,7 +23,11 @@ PAGES = ["index.html", "llms-txt-generator/index.html", "mcp-security-linter/ind
          "etsy-fee-profit-calculator/index.html",
          "print-on-demand-profit-calculator/index.html",
          "rental-property-pnl-calculator/index.html",
-         "ats-resume-keyword-checker/index.html"]
+         "ats-resume-keyword-checker/index.html",
+         "us-eu-tariff-cpsc-calculator/index.html",
+         "us-de-minimis-post-vs-courier-guide/index.html",
+         "eu-3-euro-customs-duty-guide/index.html"]
+GUIDES = {"us-de-minimis-post-vs-courier-guide/index.html", "eu-3-euro-customs-duty-guide/index.html"}
 results = []
 
 def check(name, cond, detail=""):
@@ -79,11 +83,12 @@ for p in PAGES:
     parsed[p] = parser
     leftovers = [t for t in parser.stack if t not in ("html", "body", "head")]
     check(f"html parses cleanly: {p}", not parser.errors and not leftovers, parser.errors + leftovers)
-    check(f"doctype + lang: {p}", src.lstrip().lower().startswith("<!doctype html>") and 'lang="en"' in src[:200])
+    lang_ok = 'lang="en"' in src[:200] or 'lang="zh-Hant"' in src[:200]
+    check(f"doctype + lang: {p}", src.lstrip().lower().startswith("<!doctype html>") and lang_ok)
 try:
     sm = ET.parse(os.path.join(ROOT, "sitemap.xml")).getroot()
     locs = [e.text for e in sm.iter("{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
-    check("sitemap.xml parses and lists all 21 pages", sorted(locs) == sorted(BASE + p.replace("index.html", "") for p in PAGES), locs)
+    check("sitemap.xml parses and lists all 24 pages", sorted(locs) == sorted(BASE + p.replace("index.html", "") for p in PAGES), locs)
 except Exception as e:
     check("sitemap.xml parses", False, e)
 rb = read("robots.txt")
@@ -104,11 +109,17 @@ for p, parser in parsed.items():
     ok = len(parser.ld) >= 1; types = []
     for block in parser.ld:
         try:
-            d = json.loads(block); t = d.get("@type"); types += t if isinstance(t, list) else [t]
+            d = json.loads(block)
+            nodes = d.get("@graph") if isinstance(d, dict) and isinstance(d.get("@graph"), list) else [d]
+            for node in nodes:
+                t = node.get("@type"); types += t if isinstance(t, list) else [t]
             ok = ok and d.get("@context") == "https://schema.org"
         except Exception as e:
             ok = False
-    check(f"JSON-LD valid + WebApplication: {p}", ok and "WebApplication" in types, types)
+    if p in GUIDES:
+        check(f"JSON-LD valid + Article + FAQPage: {p}", ok and "Article" in types and "FAQPage" in types, types)
+    else:
+        check(f"JSON-LD valid + WebApplication: {p}", ok and "WebApplication" in types, types)
     # local assets exist, no external CDN
     refs = parser.scripts + [l.get("href") for l in parser.links if l.get("rel") == "stylesheet"]
     base_dir = os.path.dirname(os.path.join(ROOT, p))

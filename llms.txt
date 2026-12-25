@@ -26,6 +26,9 @@
 - [Print-on-Demand Profit & Pricing Calculator](https://kentsmallt.github.io/ai-creator-tools/print-on-demand-profit-calculator/): POD profit and margin per order after base cost, provider shipping, channel, payment and ad fees, with break-even price and target-margin price.
 - [Rental Property & Airbnb P&L Calculator](https://kentsmallt.github.io/ai-creator-tools/rental-property-pnl-calculator/): NOI, monthly cash flow, cap rate, cash-on-cash return, DSCR, mortgage payment and break-even occupancy for long-term and short-term rentals.
 - [ATS Resume Keyword Match & Gap Checker](https://kentsmallt.github.io/ai-creator-tools/ats-resume-keyword-checker/): Browser-only resume vs job description keyword match score, missing keywords, key phrases, quantified metrics and action-verb checks.
+- [台灣跨境賣家美歐關稅到岸成本試算機＋美國 CPSC 召回查詢](https://kentsmallt.github.io/ai-creator-tools/us-eu-tariff-cpsc-calculator/): Bilingual landed-cost calculator for Taiwan sellers shipping to the US and EU, plus a US CPSC recall lookup. Affiliate slot left empty.
+- [美國小額關稅：中華郵政 vs 快遞](https://kentsmallt.github.io/ai-creator-tools/us-de-minimis-post-vs-courier-guide/): Traditional Chinese guide comparing Chunghwa Post and courier charges after the US $800 de minimis suspension.
+- [歐盟 €3 關稅新制](https://kentsmallt.github.io/ai-creator-tools/eu-3-euro-customs-duty-guide/): Traditional Chinese guide to the EU €3 per declaration line duty from 2026-07-01.
 
 ## Automation (paid / cloud)
 
