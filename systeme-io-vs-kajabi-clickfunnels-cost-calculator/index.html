@@ -70,6 +70,11 @@
   table.cmp th { background:#eef2f7; }
   @media (max-width:720px) { .cmp-grid { grid-template-columns:1fr; } }
 </style>
+<style>
+.result-cta{margin-top:14px;padding:12px 14px;border:1px solid rgba(128,128,128,.35);border-radius:10px}
+.result-cta p{margin:0 0 8px}
+.next-tools{margin-top:16px}
+</style>
 </head>
 <body>
 <main>
@@ -100,6 +105,12 @@
 <section class="card" aria-label="Results" style="margin-top:16px">
   <h2>Estimated annual cost</h2>
   <div id="out" role="status" aria-live="polite"></div>
+
+  <div class="result-cta" id="resultCta">
+    <p id="resultCtaText">See the annual difference above, then review Systeme.io plans.</p>
+    <p><a class="btn primary" id="resultCtaLink" href="https://systeme.io/?sa=sa028955283318883b9a89ff2f73705fdb0f258a6f" rel="sponsored noopener noreferrer" target="_blank">See Systeme.io plans →</a></p>
+    <p class="small">Affiliate disclosure: this is an affiliate link. If you sign up through it, we may earn a commission at no extra cost to you.</p>
+  </div>
 </section>
 
 <section class="card" aria-label="Affiliate recommendation" style="margin-top:16px">
@@ -158,6 +169,15 @@
   <p>Yes. The Systeme.io button is an affiliate link. If you sign up through it, we may earn a commission at no extra cost to you.</p>
 </section>
 </main>
+
+<section class="card next-tools" aria-label="Next tools">
+  <h2>Next tools</h2>
+  <ul>
+    <li><a href="../subscription-leak-calculator/">Subscription Leak Calculator</a> — total the monthly spend you entered above.</li>
+    <li><a href="../freelance-quarterly-tax-calculator/">Freelance Quarterly Tax Calculator</a> — estimate the tax set-aside after software costs.</li>
+    <li><a href="../etsy-fee-profit-calculator/">Etsy Fee &amp; Profit Calculator</a> — check profit per sale.</li>
+  </ul>
+</section>
 <footer>Free client-side calculator · <a href="../">AI Creator Tools Hub</a> · <a href="../llms.txt">llms.txt</a></footer>
 <script>
 (function () {
@@ -225,5 +245,32 @@
 })();
 </script>
 <aside class="builder-trust" aria-label="Builder verification" style="max-width:960px;margin:0 auto 28px;padding:12px 18px;border:1px solid rgba(128,128,128,.35);border-radius:10px;font-size:.88rem;line-height:1.6;text-align:center;opacity:.92"><strong>Built by Kent (@0xnut6)</strong> &middot; ex-Acer mobile firmware R&amp;D engineer. Verify the source before you buy: <a href="https://github.com/kentsmallt" rel="noopener">GitHub <code>kentsmallt</code></a> &middot; <a href="https://apify.com/0xnut6" rel="noopener">Apify <code>0xnut6</code></a> &middot; <a href="https://nutty230.gumroad.com/" rel="noopener">Gumroad <code>nutty230</code></a> &middot; <a href="https://x.com/0xnut6" rel="noopener">X <code>@0xnut6</code></a></aside>
+
+<script>
+(function () {
+  var out = document.getElementById("out");
+  var text = document.getElementById("resultCtaText");
+  var link = document.getElementById("resultCtaLink");
+  if (!out || !text || !link) return;
+  function sync() {
+    var t = out.innerText || "";
+    var m = t.match(/Difference versus the fitting Systeme\.io plan:\s*(-?\$[0-9,]+(?:\.[0-9]{2})?)/);
+    var plan = t.match(/plan that fits this list:\s*([A-Za-z]+)/);
+    if (m) {
+      var amount = m[1];
+      var name = plan ? plan[1] : "Systeme.io";
+      if (amount.charAt(0) === "-") {
+        text.textContent = "The fitting Systeme.io " + name + " plan is " + amount.slice(1) + "/year higher than the monthly spend entered. Review the plan limits before switching.";
+        link.textContent = "Review Systeme.io plans →";
+      } else {
+        text.textContent = "Your inputs show " + amount + "/year lower cost on the fitting Systeme.io " + name + " plan. Check current limits, then open the plans.";
+        link.textContent = "See Systeme.io and keep " + amount + "/year in view →";
+      }
+    }
+  }
+  new MutationObserver(sync).observe(out, { childList: true, subtree: true, characterData: true });
+  sync();
+})();
+</script>
 </body>
 </html>

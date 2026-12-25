@@ -75,6 +75,11 @@
   ]
 }
 </script>
+<style>
+.result-cta{margin-top:14px;padding:12px 14px;border:1px solid rgba(128,128,128,.35);border-radius:10px}
+.result-cta p{margin:0 0 8px}
+.next-tools{margin-top:16px}
+</style>
 </head>
 <body>
 <header class="site"><div class="nav"><a class="brand" href="../">🛠️ AI Creator Tools Hub</a><nav aria-label="Tools"><a href="../">Hub</a><a href="../print-on-demand-profit-calculator/" aria-current="page">POD Profit</a><a href="../etsy-fee-profit-calculator/">Etsy Fees</a><a href="../shopify-margin-calc/">Margin Calc</a><a href="../shopify-discount-returns-profit/">Discount &amp; Returns</a></nav></div></header>
@@ -130,6 +135,11 @@
     </div>
     <div class="warnbox"><strong>Break-Even Retail Price:</strong> <span id="outBreakEven"></span></div>
     <div class="warnbox"><strong>Price for Target Margin:</strong> <span id="outTarget"></span></div>
+
+    <div class="result-cta" id="resultCta">
+      <p id="resultCtaText">Use this order profit to plan the next price change.</p>
+      <p><a class="btn primary" id="resultCtaLink" href="https://nutty230.gumroad.com/l/ecommerce-profit-cro-kit?utm_source=ai-creator-tools&amp;utm_medium=print-on-demand-profit-calculator&amp;utm_content=result-card" rel="noopener">Open E-Commerce Profit &amp; CRO Kit →</a></p>
+    </div>
     <div class="table-wrap" aria-label="Cost breakdown">
       <table>
         <thead><tr><th>Line Item</th><th>Per Order ($)</th><th>% of Revenue</th></tr></thead>
@@ -184,6 +194,15 @@
   <p>Print-on-demand sellers who want a landing page, email follow-up and checkout outside the marketplace can look at Systeme.io. It has a free plan. This is optional and separate from the profit math above.</p>
   <p class="small">Affiliate disclosure: the link below is an affiliate link. If you sign up through it, we may earn a commission at no extra cost to you.</p>
   <p><a class="btn" href="https://systeme.io/?sa=sa028955283318883b9a89ff2f73705fdb0f258a6f" rel="sponsored noopener noreferrer" target="_blank">See Systeme.io →</a> · <a href="../systeme-io-vs-kajabi-clickfunnels-cost-calculator/">Compare annual stack cost</a></p>
+</section>
+
+<section class="card next-tools" aria-label="Next tools">
+  <h2>Next tools</h2>
+  <ul>
+    <li><a href="../etsy-fee-profit-calculator/">Etsy Fee &amp; Profit Calculator</a></li>
+    <li><a href="../us-eu-tariff-cpsc-calculator/">US/EU tariff and landed-cost calculator</a></li>
+    <li><a href="../sponsorship-rate-calculator/">Sponsorship Rate Calculator</a></li>
+  </ul>
 </section>
 <footer>Free, 100% client-side tools: nothing you paste or upload leaves your browser. · <a href="../llms.txt">llms.txt</a> · <a href="https://nutty230.gumroad.com/?utm_source=ai-creator-tools&amp;utm_medium=footer" rel="noopener">Pro bundles on Gumroad</a></footer>
 
@@ -277,5 +296,21 @@
 })();
 </script>
 <aside class="builder-trust" aria-label="Builder verification" style="max-width:960px;margin:0 auto 28px;padding:12px 18px;border:1px solid rgba(128,128,128,.35);border-radius:10px;font-size:.88rem;line-height:1.6;text-align:center;opacity:.92"><strong>Built by Kent (@0xnut6)</strong> &middot; ex-Acer mobile firmware R&amp;D engineer. Verify the source before you buy: <a href="https://github.com/kentsmallt" rel="noopener">GitHub <code>kentsmallt</code></a> &middot; <a href="https://apify.com/0xnut6" rel="noopener">Apify <code>0xnut6</code></a> &middot; <a href="https://nutty230.gumroad.com/" rel="noopener">Gumroad <code>nutty230</code></a> &middot; <a href="https://x.com/0xnut6" rel="noopener">X <code>@0xnut6</code></a></aside>
+
+<script>
+(function () {
+  var profit = document.getElementById("outProfit");
+  var text = document.getElementById("resultCtaText");
+  var link = document.getElementById("resultCtaLink");
+  if (!profit || !text || !link) return;
+  function sync() {
+    var v = (profit.textContent || "").trim();
+    text.textContent = "This order's net profit is " + v + ". Use the kit to track provider cost, fees and the next price change.";
+    link.textContent = "Plan around " + v + " profit per order →";
+  }
+  new MutationObserver(sync).observe(profit, { childList: true, subtree: true, characterData: true });
+  sync();
+})();
+</script>
 </body>
 </html>

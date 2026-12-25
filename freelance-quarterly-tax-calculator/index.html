@@ -93,6 +93,11 @@
   ]
 }
 </script>
+<style>
+.result-cta{margin-top:14px;padding:12px 14px;border:1px solid rgba(128,128,128,.35);border-radius:10px}
+.result-cta p{margin:0 0 8px}
+.next-tools{margin-top:16px}
+</style>
 </head>
 <body>
 <header class="site"><div class="nav"><a class="brand" href="../">🛠️ AI Creator Tools Hub</a><nav aria-label="Tools"><a href="../">Hub</a><a href="../freelance-quarterly-tax-calculator/" aria-current="page">Quarterly Tax</a><a href="../spf-dmarc-record-generator/">SPF &amp; DMARC</a><a href="../srt-to-vtt-txt-converter/">SRT to VTT/TXT</a><a href="../apify-vs-saas-scraper-cost/">Apify vs SaaS</a><a href="../shopify-discount-returns-profit/">Shopify Profit</a></nav></div></header>
@@ -158,6 +163,11 @@
       <strong>Safe-Harbor Insight:</strong> <span id="outAdviceText"></span>
     </div>
 
+    <div class="result-cta" id="resultCta">
+      <p id="resultCtaText">Keep this quarterly amount with your invoice and cash-flow notes.</p>
+      <p><a class="btn primary" id="resultCtaLink" href="https://nutty230.gumroad.com/l/freelanceos-pro?utm_source=ai-creator-tools&amp;utm_medium=freelance-quarterly-tax-calculator&amp;utm_content=result-card" rel="noopener">Open FreelanceOS Pro →</a></p>
+    </div>
+
     <div class="table-wrap" aria-label="Annual Tax Breakdown">
       <table>
         <thead><tr><th>Tax Component</th><th>Annual ($)</th><th>Quarterly ($)</th></tr></thead>
@@ -201,6 +211,15 @@
   <details><summary>Do I pay Social Security tax on all freelance profit above the wage cap?</summary><p>No. The 12.4% Social Security portion stops at the annual OASDI wage base ($176,100 for 2026, ~$181,200 est. for 2027), reduced by any W-2 wages already subject to Social Security withholding. The 2.9% Medicare tax applies to all net SE earnings.</p></details>
 </section>
 </main>
+
+<section class="card next-tools" aria-label="Next tools">
+  <h2>Next tools</h2>
+  <ul>
+    <li><a href="../systeme-io-vs-kajabi-clickfunnels-cost-calculator/">Funnel and email stack cost calculator</a></li>
+    <li><a href="../subscription-leak-calculator/">Subscription Leak Calculator</a></li>
+    <li><a href="../etsy-fee-profit-calculator/">Etsy Fee &amp; Profit Calculator</a></li>
+  </ul>
+</section>
 <footer>100% client-side freelance tax estimator · <a href="../">AI Creator Tools Hub</a> · <a href="../llms.txt">llms.txt</a> · <a href="https://nutty230.gumroad.com/?utm_source=ai-creator-tools&amp;utm_medium=quarterly-tax" rel="noopener">Pro Kits on Gumroad</a></footer>
 
 <script>
@@ -348,5 +367,21 @@
 })();
 </script>
 <aside class="builder-trust" aria-label="Builder verification" style="max-width:960px;margin:0 auto 28px;padding:12px 18px;border:1px solid rgba(128,128,128,.35);border-radius:10px;font-size:.88rem;line-height:1.6;text-align:center;opacity:.92"><strong>Built by Kent (@0xnut6)</strong> &middot; ex-Acer mobile firmware R&amp;D engineer. Verify the source before you buy: <a href="https://github.com/kentsmallt" rel="noopener">GitHub <code>kentsmallt</code></a> &middot; <a href="https://apify.com/0xnut6" rel="noopener">Apify <code>0xnut6</code></a> &middot; <a href="https://nutty230.gumroad.com/" rel="noopener">Gumroad <code>nutty230</code></a> &middot; <a href="https://x.com/0xnut6" rel="noopener">X <code>@0xnut6</code></a></aside>
+
+<script>
+(function () {
+  var q = document.getElementById("outQtrSafe");
+  var text = document.getElementById("resultCtaText");
+  var link = document.getElementById("resultCtaLink");
+  if (!q || !text || !link) return;
+  function sync() {
+    var v = (q.textContent || "").trim();
+    text.textContent = "Penalty-safe federal estimate: " + v + " per quarter. Keep that amount with invoices and cash-flow notes.";
+    link.textContent = "Track " + v + " quarterly set-aside in FreelanceOS Pro →";
+  }
+  new MutationObserver(sync).observe(q, { childList: true, subtree: true, characterData: true });
+  sync();
+})();
+</script>
 </body>
 </html>

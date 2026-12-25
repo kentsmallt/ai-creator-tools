@@ -85,6 +85,11 @@
   td, th { overflow-wrap:anywhere; }
   h1, h2, h3, p, li { overflow-wrap:anywhere; }
 </style>
+<style>
+.result-cta{margin-top:14px;padding:12px 14px;border:1px solid rgba(128,128,128,.35);border-radius:10px}
+.result-cta p{margin:0 0 8px}
+.next-tools{margin-top:16px}
+</style>
 </head>
 <body>
 <nav class="hubnav" aria-label="Hub"><a href="../">← AI Creator Tools Hub 工具總覽</a><a href="../us-de-minimis-post-vs-courier-guide/">美國關稅：郵局 vs 快遞</a><a href="../eu-3-euro-customs-duty-guide/">歐盟 €3 新制教學</a></nav>
@@ -148,6 +153,12 @@
     <div id="out"></div>
     <!-- Affiliate slot: insert approved Easyship referral link only after the program accepts the account. No link is embedded in v1. -->
     <a class="cta" id="cta" href="#sources">查看稅率來源與免責聲明</a>
+
+    <div class="result-cta" id="resultCta">
+      <p id="resultCtaText">把這次算出的進口稅費放進售價與毛利。</p>
+      <p><a class="btn" id="resultCtaLink" href="https://nutty230.gumroad.com/l/ecommerce-profit-cro-kit?utm_source=ai-creator-tools&amp;utm_medium=us-eu-tariff-cpsc-calculator&amp;utm_content=result-card" rel="noopener">查看 E-Commerce Profit &amp; CRO Kit →</a></p>
+      <p class="small"><a href="https://marginlumen.com/tariff-calculator/" rel="noopener">MarginLumen 關稅與到岸成本計算機</a> · <a href="../us-de-minimis-post-vs-courier-guide/">美國郵局 vs 快遞教學</a> · <a href="../eu-3-euro-customs-duty-guide/">歐盟 €3 教學</a></p>
+    </div>
   </section>
 </main>
 
@@ -169,6 +180,18 @@
       <li><a href="../us-de-minimis-post-vs-courier-guide/">美國小額關稅：中華郵政 vs 商業快遞（DHL／FedEx／UPS）怎麼選</a></li>
       <li><a href="../eu-3-euro-customs-duty-guide/">歐盟 €3 關稅新制：多 SKU、低單價包裹怎麼試算</a></li>
       <li><a href="../">回到 AI Creator Tools Hub 看全部免費工具</a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="guides next-tools" aria-label="下一步工具">
+  <div class="card">
+    <h2 style="margin-top:0">下一步工具</h2>
+    <ul>
+      <li><a href="https://marginlumen.com/tariff-calculator/" rel="noopener">MarginLumen 上的 US/EU 關稅與 CPSC 計算機</a></li>
+      <li><a href="../etsy-fee-profit-calculator/">Etsy 手續費與利潤計算機</a></li>
+      <li><a href="../print-on-demand-profit-calculator/">Print-on-Demand 利潤計算機</a></li>
+      <li><a href="../systeme-io-vs-kajabi-clickfunnels-cost-calculator/">Systeme.io 與其他漏斗工具年費比較</a></li>
     </ul>
   </div>
 </section>
@@ -412,5 +435,28 @@ render();
 })();
 </script>
 <aside class="builder-trust" aria-label="Builder verification" style="max-width:960px;margin:0 auto 28px;padding:12px 18px;border:1px solid rgba(128,128,128,.35);border-radius:10px;font-size:.88rem;line-height:1.6;text-align:center;opacity:.92"><strong>Built by Kent (@0xnut6)</strong> &middot; ex-Acer mobile firmware R&amp;D engineer. Verify the source before you buy: <a href="https://github.com/kentsmallt" rel="noopener">GitHub <code>kentsmallt</code></a> &middot; <a href="https://apify.com/0xnut6" rel="noopener">Apify <code>0xnut6</code></a> &middot; <a href="https://nutty230.gumroad.com/" rel="noopener">Gumroad <code>nutty230</code></a> &middot; <a href="https://x.com/0xnut6" rel="noopener">X <code>@0xnut6</code></a></aside>
+
+<script>
+(function () {
+  var out = document.getElementById("out");
+  var text = document.getElementById("resultCtaText");
+  var link = document.getElementById("resultCtaLink");
+  if (!out || !text || !link) return;
+  function sync() {
+    var t = out.innerText || "";
+    var profit = t.match(/每件毛利約\s*(US\$\s*[0-9,.]+)/);
+    var charges = t.match(/進口稅費小計[^U€]*((?:US\$|€)\s*[0-9,.]+)/);
+    if (profit) {
+      text.textContent = "這次算出的郵寄 DDP 每件毛利約 " + profit[1] + "。可把關稅與手續費一起放進定價表。";
+      link.textContent = "把 " + profit[1] + " 毛利放進定價檢查 →";
+    } else if (charges) {
+      text.textContent = "這次算出的進口稅費小計為 " + charges[1] + "。可把這筆成本放進售價與毛利。";
+      link.textContent = "把 " + charges[1] + " 進口成本放進定價檢查 →";
+    }
+  }
+  new MutationObserver(sync).observe(out, { childList: true, subtree: true, characterData: true });
+  sync();
+})();
+</script>
 </body>
 </html>
