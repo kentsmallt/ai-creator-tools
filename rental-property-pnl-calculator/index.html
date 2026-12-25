@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rental Property &amp; Airbnb P&amp;L, Cap Rate &amp; Cash-on-Cash Calculator</title>
+<meta name="description" content="Free 2027 rental property &amp; Airbnb STR calculator: compute NOI, monthly cash flow, Cap Rate, Cash-on-Cash return, DSCR, mortgage P&amp;I, and break-even occupancy 100% locally in your browser.">
+<link rel="canonical" href="https://kentsmallt.github.io/ai-creator-tools/rental-property-pnl-calculator/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AI Creator Tools Hub">
+<meta property="og:title" content="2027 Rental Property &amp; Airbnb (STR) P&amp;L, Cap Rate &amp; DSCR Calculator (Free)">
+<meta property="og:description" content="Underwrite long-term rentals and Airbnb short-term rentals in seconds: NOI, monthly cash flow, Cap Rate, Cash-on-Cash, DSCR &amp; break-even occupancy — 100% offline in your browser.">
+<meta property="og:url" content="https://kentsmallt.github.io/ai-creator-tools/rental-property-pnl-calculator/">
+<meta property="og:image" content="https://kentsmallt.github.io/ai-creator-tools/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI Creator Tools Hub: free client-side calculators and micro-tools for creators, ecommerce and Etsy sellers, and freelancers">
+<meta name="twitter:image" content="https://kentsmallt.github.io/ai-creator-tools/assets/og-cover.png">
+<meta name="twitter:image:alt" content="AI Creator Tools Hub: free client-side calculators and micro-tools for creators, ecommerce and Etsy sellers, and freelancers">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2027 Rental Property &amp; Airbnb STR P&amp;L, Cap Rate &amp; DSCR Calculator">
+<meta name="twitter:description" content="Free client-side real estate underwriting calculator for LTR and Airbnb/STR properties.">
+<meta name="theme-color" content="#0b1020">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1020'/%3E%3Crect x='6' y='6' width='52' height='52' rx='10' fill='none' stroke='%2310b981' stroke-width='4'/%3E%3Cpath d='M18 35 L32 21 L46 35 V48 H36 V38 H28 V48 H18 Z' fill='%23f59e0b'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+.rp-kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 16px 0 20px; }
+.rp-kpi { background: var(--card, #111827); border: 1px solid var(--border, #26344d); border-radius: 12px; padding: 14px; min-width: 0; }
+.rp-kpi .k-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted, #94a3b8); font-weight: 700; }
+.rp-kpi .k-val { font-size: 1.48rem; font-weight: 800; margin-top: 4px; color: var(--text, #f1f5f9); font-variant-numeric: tabular-nums; }
+.rp-kpi .k-val.ok { color: #34d399; }
+.rp-kpi .k-val.warn { color: #fbbf24; }
+.rp-kpi .k-val.sky { color: #38bdf8; }
+.rp-kpi .k-val.bad { color: #fb7185; }
+.rp-kpi .k-sub { font-size: 0.78rem; color: var(--muted, #94a3b8); margin-top: 3px; }
+.rp-cols { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 16px; align-items: start; }
+.rp-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.rp-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.rp-field.full { grid-column: 1 / -1; }
+.rp-field input, .rp-field select { width: 100%; min-width: 0; }
+.rp-mode-bar { display: inline-flex; gap: 6px; padding: 4px; background: rgba(15,23,42,0.7); border: 1px solid var(--border, #26344d); border-radius: 10px; margin-bottom: 12px; }
+.rp-mode-btn { border: none; background: transparent; color: var(--muted, #94a3b8); font-size: 0.82rem; font-weight: 700; padding: 6px 12px; border-radius: 7px; cursor: pointer; }
+.rp-mode-btn.active { background: #10b981; color: #052e16; }
+.rp-table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--border, #26344d); border-radius: 10px; }
+.rp-table { width: 100%; border-collapse: collapse; min-width: 320px; font-size: 0.86rem; }
+.rp-table th, .rp-table td { padding: 9px 10px; text-align: left; border-bottom: 1px solid var(--border, #26344d); }
+.rp-table th.num, .rp-table td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.rp-table tr.total td { font-weight: 800; color: #34d399; background: rgba(16,185,129,0.1); }
+.rp-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.rp-status { font-size: 0.82rem; color: #34d399; min-height: 1.2em; margin-top: 6px; }
+.rp-cta { margin-top: 22px; padding: 18px; border-radius: 14px; border: 1px solid rgba(16,185,129,0.45); background: linear-gradient(135deg, rgba(16,185,129,0.14), rgba(245,158,11,0.08)); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
+.hidden { display: none !important; }
+@media (max-width: 860px) {
+  .rp-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rp-cols { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+  .rp-form { grid-template-columns: 1fr; }
+  .rp-kpi .k-val { font-size: 1.22rem; }
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": ["SoftwareApplication", "WebApplication"],
+  "name": "2027 Rental Property & Airbnb (STR) P&L, Cap Rate & Cash-on-Cash Calculator",
+  "url": "https://kentsmallt.github.io/ai-creator-tools/rental-property-pnl-calculator/",
+  "description": "Free 100% client-side real estate calculator for long-term rentals and Airbnb/STR properties: compute NOI, monthly net cash flow, Cap Rate, Cash-on-Cash return, lender DSCR, and break-even occupancy.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any (runs in the browser)",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+  "publisher": {"@type": "Organization", "name": "AI Creator Tools Hub", "url": "https://kentsmallt.github.io/ai-creator-tools/"}
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is a good Cap Rate and DSCR for a rental property in 2027?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Most DSCR investment lenders require a Debt Service Coverage Ratio (NOI divided by annual mortgage P&I) of at least 1.20x to 1.25x. Target Cap Rates vary by market, typically 6% to 8%+ for cash-flowing duplexes and small multifamily properties."}
+    },
+    {
+      "@type": "Question",
+      "name": "How is Airbnb / Short-Term Rental NOI calculated differently from a long-term rental?",
+      "acceptedAnswer": {"@type": "Answer", "text": "STR underwriting starts from Average Daily Rate (ADR) multiplied by 365 days and occupancy percentage, deducts OTA platform host fees (often 3%), and accounts for higher utilities, turnover supplies, and STR management fees (commonly 15% to 20%)."}
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site"><div class="nav"><a class="brand" href="../">🛠️ AI Creator Tools Hub</a><nav aria-label="Tools"><a href="../">Hub</a><a href="../sponsorship-rate-calculator/">Sponsorship Rate Calc</a><a href="../shopify-margin-calc/">Margin Calculator</a><a href="" aria-current="page">Rental Property P&amp;L</a></nav></div></header>
+<main>
+<h1>2027 Rental Property &amp; Airbnb (STR) P&amp;L, Cap Rate &amp; DSCR Calculator</h1>
+<p class="lead">Underwrite long-term rental properties and Airbnb / Vrbo short-term rentals in seconds. Calculate Net Operating Income (NOI), monthly net cash flow, Cap Rate, Cash-on-Cash return, lender DSCR, and break-even occupancy — 100% locally in your browser.</p>
+
+<div class="rp-actions" style="margin-bottom:14px;">
+  <button type="button" class="btn" id="btnDemoLtr">Demo: Long-Term Duplex ($385k, 20% Down, 6.5% APR)</button>
+  <button type="button" class="btn" id="btnDemoStr">Demo: Airbnb / STR Cabin ($420k, $245 ADR, 68% Occ)</button>
+</div>
+
+<section aria-label="Key Underwriting Metrics">
+  <div class="rp-kpi-grid">
+    <div class="rp-kpi"><div class="k-label">Monthly Net Cash Flow</div><div class="k-val ok" id="outMonthlyCf">$0</div><div class="k-sub" id="outAnnualCf">$0 / yr pre-tax</div></div>
+    <div class="rp-kpi"><div class="k-label">Net Operating Income</div><div class="k-val sky" id="outNoi">$0</div><div class="k-sub" id="outEgi">EGI $0 / yr</div></div>
+    <div class="rp-kpi"><div class="k-label">Cap Rate / Cash-on-Cash</div><div class="k-val warn" id="outCapCoc">0.0% / 0.0%</div><div class="k-sub" id="outCashIn">Cash invested $0</div></div>
+    <div class="rp-kpi"><div class="k-label">DSCR / Break-Even Occ</div><div class="k-val" id="outDscrBe">0.00x / 0%</div><div class="k-sub" id="outDebt">Mortgage P&amp;I $0/mo</div></div>
+  </div>
+</section>
+
+<section class="rp-cols" aria-label="Rental Property Calculator Workspace">
+  <div class="card">
+    <h2>1. Property, Financing &amp; Operating Inputs</h2>
+    <div class="rp-mode-bar" role="group" aria-label="Rental Mode">
+      <button type="button" class="rp-mode-btn active" id="modeLtr">Long-Term Rental (LTR)</button>
+      <button type="button" class="rp-mode-btn" id="modeStr">Airbnb / STR</button>
+    </div>
+    <div class="rp-form">
+      <div class="rp-field"><label for="inPrice">Purchase Price ($)</label><input id="inPrice" type="number" min="0" step="5000" value="385000"></div>
+      <div class="rp-field"><label for="inDown">Down Payment (%)</label><input id="inDown" type="number" min="0" max="100" step="1" value="20"></div>
+      <div class="rp-field"><label for="inClosing">Closing Costs (%)</label><input id="inClosing" type="number" min="0" max="15" step="0.5" value="3"></div>
+      <div class="rp-field"><label for="inRehab">Rehab / Furnishing ($)</label><input id="inRehab" type="number" min="0" step="500" value="6000"></div>
+      <div class="rp-field"><label for="inApr">Mortgage Rate (APR %)</label><input id="inApr" type="number" min="0" max="20" step="0.125" value="6.5"></div>
+      <div class="rp-field"><label for="inTerm">Loan Term (Years)</label><input id="inTerm" type="number" min="1" max="40" step="1" value="30"></div>
+
+      <div class="rp-field ltr-only"><label for="inRent">Gross Monthly Rent ($)</label><input id="inRent" type="number" min="0" step="50" value="3900"></div>
+      <div class="rp-field ltr-only"><label for="inVac">Vacancy Allowance (%)</label><input id="inVac" type="number" min="0" max="50" step="0.5" value="5"></div>
+
+      <div class="rp-field str-only hidden"><label for="inAdr">Average Daily Rate (ADR $)</label><input id="inAdr" type="number" min="0" step="5" value="245"></div>
+      <div class="rp-field str-only hidden"><label for="inOcc">Occupancy Rate (%)</label><input id="inOcc" type="number" min="0" max="100" step="1" value="68"></div>
+      <div class="rp-field str-only hidden"><label for="inOta">Platform / OTA Host Fee (%)</label><input id="inOta" type="number" min="0" max="30" step="0.5" value="3"></div>
+      <div class="rp-field str-only hidden"><label for="inClean">Host Turnover Cost ($/mo)</label><input id="inClean" type="number" min="0" step="25" value="220"></div>
+
+      <div class="rp-field"><label for="inOther">Other Income ($/mo)</label><input id="inOther" type="number" min="0" step="25" value="100"></div>
+      <div class="rp-field"><label for="inTax">Property Tax ($/yr)</label><input id="inTax" type="number" min="0" step="100" value="4600"></div>
+      <div class="rp-field"><label for="inIns">Insurance ($/yr)</label><input id="inIns" type="number" min="0" step="50" value="1850"></div>
+      <div class="rp-field"><label for="inHoa">HOA Fees ($/mo)</label><input id="inHoa" type="number" min="0" step="10" value="0"></div>
+      <div class="rp-field"><label for="inUtil">Landlord Utilities ($/mo)</label><input id="inUtil" type="number" min="0" step="10" value="160"></div>
+      <div class="rp-field"><label for="inMaint">Maint + CapEx Reserve (% EGI)</label><input id="inMaint" type="number" min="0" max="40" step="0.5" value="11"></div>
+      <div class="rp-field full"><label for="inMgmt">Property Management Fee (% EGI)</label><input id="inMgmt" type="number" min="0" max="40" step="0.5" value="8"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>2. Annual &amp; Monthly P&amp;L Statement</h2>
+    <div class="rp-table-wrap">
+      <table class="rp-table">
+        <thead><tr><th>Line Item</th><th class="num">Monthly</th><th class="num">Annual</th></tr></thead>
+        <tbody id="outRows"></tbody>
+      </table>
+    </div>
+    <div class="rp-actions">
+      <button type="button" class="btn primary" id="btnCopyMd">Copy Deal Summary (Markdown)</button>
+    </div>
+    <div class="rp-status" id="rpStatus" role="status" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="rp-cta" aria-label="Full Offline Landlord &amp; STR Property Ops OS">
+  <div>
+    <strong>Want the Full Offline Landlord Studio + 4-Sheet Live Excel (250 Formulas), Rent Roll 60-Day Alerts &amp; IRS Schedule E Tax Log?</strong>
+    <p class="small" style="margin:4px 0 0;">Upgrade to our zero-subscription offline operator kits on Gumroad — instant download, one-time payment.</p>
+  </div>
+  <div style="display:flex; gap:8px; flex-wrap:wrap;">
+    <a class="btn primary" href="https://nutty230.gumroad.com/" target="_blank" rel="noopener noreferrer">Browse All Operator Kits →</a>
+    <a class="btn" href="https://nutty230.gumroad.com/l/ecommerce-profit-cro-kit" target="_blank" rel="noopener noreferrer">DTC Profit &amp; CRO Kit ($19) →</a>
+  </div>
+</section>
+
+<section class="card" style="margin-top:20px;">
+  <h2>How This 2027 Rental Underwriting Formula Works</h2>
+  <p class="small">Net Operating Income equals <code>Effective Gross Income − Operating Expenses</code> (excluding mortgage debt service). <strong>Cap Rate</strong> divides annual NOI by purchase price; <strong>Cash-on-Cash Return</strong> divides annual pre-tax cash flow (<code>NOI − Annual Mortgage P&amp;I</code>) by total cash invested (down payment + closing costs + rehab/furnishing); and <strong>DSCR</strong> divides NOI by annual debt service. Educational underwriting calculator only — not lending, legal, or CPA tax advice.</p>
+</section>
+</main>
+<footer class="site"><div class="foot"><span>AI Creator Tools Hub · 100% client-side, zero uploads.</span><span><a href="../">All Free Tools</a> · <a href="https://nutty230.gumroad.com/" target="_blank" rel="noopener noreferrer">Pro Kits on Gumroad</a></span></div></footer>
+
+<script>
+(function () {
+  let mode = "ltr";
+  let lastCalc = null;
+
+  function clamp(v, lo, hi) { const n = Number(v); return Number.isFinite(n) ? Math.min(hi, Math.max(lo, n)) : lo; }
+  function r2(v) { const n = Number(v); return Number.isFinite(n) ? Math.round((n + Number.EPSILON) * 100) / 100 : 0; }
+  function usd(v) {
+    const n = r2(v);
+    return (n < 0 ? "-" : "") + "$" + Math.abs(n).toLocaleString("en-US", { maximumFractionDigits: 0 });
+  }
+  function esc(s) { return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+  function num(id) { return Number(document.getElementById(id).value); }
+
+  function calcMortgage(principal, aprPct, years) {
+    const p = clamp(principal, 0, 1e9);
+    const n = Math.round(clamp(years, 1, 50) * 12);
+    const r = clamp(aprPct, 0, 30) / 100 / 12;
+    if (p <= 0 || n <= 0) return 0;
+    if (r <= 0) return r2(p / n);
+    const f = Math.pow(1 + r, n);
+    return r2((p * r * f) / (f - 1));
+  }
+
+  function setMode(next) {
+    mode = next === "str" ? "str" : "ltr";
+    document.getElementById("modeLtr").classList.toggle("active", mode === "ltr");
+    document.getElementById("modeStr").classList.toggle("active", mode === "str");
+    document.querySelectorAll(".ltr-only").forEach((el) => el.classList.toggle("hidden", mode === "str"));
+    document.querySelectorAll(".str-only").forEach((el) => el.classList.toggle("hidden", mode !== "str"));
+    render();
+  }
+
+  function render() {
+    const price = clamp(num("inPrice"), 0, 1e9);
+    const downPct = clamp(num("inDown"), 0, 100);
+    const closingPct = clamp(num("inClosing"), 0, 20);
+    const rehab = clamp(num("inRehab"), 0, 1e8);
+    const apr = clamp(num("inApr"), 0, 30);
+    const term = clamp(num("inTerm"), 1, 50);
+
+    const rent = clamp(num("inRent"), 0, 1e7);
+    const vacPct = clamp(num("inVac"), 0, 100);
+    const adr = clamp(num("inAdr"), 0, 1e6);
+    const occPct = clamp(num("inOcc"), 0, 100);
+    const otaPct = clamp(num("inOta"), 0, 50);
+    const cleanMo = mode === "str" ? clamp(num("inClean"), 0, 1e6) : 0;
+    const otherAnn = r2(clamp(num("inOther"), 0, 1e7) * 12);
+
+    const tax = clamp(num("inTax"), 0, 1e7);
+    const ins = clamp(num("inIns"), 0, 1e7);
+    const hoaAnn = r2(clamp(num("inHoa"), 0, 1e6) * 12);
+    const utilAnn = r2(clamp(num("inUtil"), 0, 1e6) * 12);
+    const cleanAnn = r2(cleanMo * 12);
+    const maintPct = clamp(num("inMaint"), 0, 60);
+    const mgmtPct = clamp(num("inMgmt"), 0, 60);
+
+    const grossRent = mode === "str" ? r2(adr * 365 * (occPct / 100)) : r2(rent * 12);
+    const loss = mode === "str" ? r2(grossRent * (otaPct / 100)) : r2(grossRent * (vacPct / 100));
+    const egi = r2(grossRent + otherAnn - loss);
+
+    const fixedOpEx = r2(tax + ins + hoaAnn + utilAnn + cleanAnn);
+    const varOpEx = r2(egi * ((maintPct + mgmtPct) / 100));
+    const totalOpEx = r2(fixedOpEx + varOpEx);
+    const noi = r2(egi - totalOpEx);
+
+    const down = r2(price * (downPct / 100));
+    const loan = r2(Math.max(0, price - down));
+    const cashIn = r2(down + price * (closingPct / 100) + rehab);
+    const moDebt = calcMortgage(loan, apr, term);
+    const annDebt = r2(moDebt * 12);
+
+    const annCf = r2(noi - annDebt);
+    const moCf = r2(annCf / 12);
+    const capRate = price > 0 ? r2((noi / price) * 100) : 0;
+    const coc = cashIn > 0 ? r2((annCf / cashIn) * 100) : 0;
+    const dscr = annDebt > 0 ? r2(noi / annDebt) : null;
+
+    const retention = Math.max(0, 1 - (maintPct + mgmtPct) / 100);
+    let beOcc = 200;
+    if (retention > 0) {
+      const reqEgi = (fixedOpEx + annDebt) / retention;
+      const neededRent = Math.max(0, reqEgi - otherAnn);
+      const maxRent = mode === "str" ? adr * 365 * (1 - otaPct / 100) : rent * 12;
+      beOcc = maxRent > 0 ? r2(Math.min(200, (neededRent / maxRent) * 100)) : 200;
+    }
+
+    const cfEl = document.getElementById("outMonthlyCf");
+    cfEl.textContent = usd(moCf);
+    cfEl.className = "k-val " + (moCf >= 0 ? "ok" : "bad");
+    document.getElementById("outAnnualCf").textContent = usd(annCf) + " / yr pre-tax";
+    document.getElementById("outNoi").textContent = usd(noi);
+    document.getElementById("outEgi").textContent = "Effective Gross: " + usd(egi) + " / yr";
+    document.getElementById("outCapCoc").textContent = capRate.toFixed(1) + "% / " + coc.toFixed(1) + "%";
+    document.getElementById("outCashIn").textContent = "Cash invested: " + usd(cashIn);
+
+    const dscrEl = document.getElementById("outDscrBe");
+    dscrEl.textContent = (dscr === null ? "All-Cash" : dscr.toFixed(2) + "x") + " / " + Math.round(beOcc) + "%";
+    dscrEl.className = "k-val " + (dscr === null || dscr >= 1.25 ? "ok" : dscr >= 1.0 ? "warn" : "bad");
+    document.getElementById("outDebt").textContent = "Mortgage P&I: " + usd(moDebt) + "/mo";
+
+    const rows = [
+      ["Gross Potential Rent + Other", (grossRent + otherAnn) / 12, grossRent + otherAnn, false],
+      [mode === "str" ? "Less: Platform / OTA Host Fee" : "Less: Vacancy Allowance", -loss / 12, -loss, false],
+      ["Effective Gross Income (EGI)", egi / 12, egi, true],
+      ["Fixed OpEx (Tax, Ins, HOA, Util" + (mode === "str" ? ", Turnover" : "") + ")", fixedOpEx / 12, fixedOpEx, false],
+      ["Variable OpEx (Maint, CapEx, Mgmt)", varOpEx / 12, varOpEx, false],
+      ["Net Operating Income (NOI)", noi / 12, noi, true],
+      ["Mortgage Debt Service (P&I)", -moDebt, -annDebt, false],
+      ["Net Cash Flow (Pre-Tax)", moCf, annCf, true]
+    ];
+
+    lastCalc = { mode, moCf, annCf, noi, capRate, coc, dscr, beOcc, rows };
+    document.getElementById("outRows").innerHTML = rows
+      .map((r) => '<tr class="' + (r[3] ? "total" : "") + '"><td>' + esc(r[0]) + '</td><td class="num">' + esc(usd(r[1])) + '</td><td class="num">' + esc(usd(r[2])) + "</td></tr>")
+      .join("");
+  }
+
+  ["inPrice","inDown","inClosing","inRehab","inApr","inTerm","inRent","inVac","inAdr","inOcc","inOta","inClean","inOther","inTax","inIns","inHoa","inUtil","inMaint","inMgmt"].forEach((id) => {
+    document.getElementById(id).addEventListener("input", render);
+  });
+
+  document.getElementById("modeLtr").addEventListener("click", () => setMode("ltr"));
+  document.getElementById("modeStr").addEventListener("click", () => setMode("str"));
+
+  document.getElementById("btnDemoLtr").addEventListener("click", () => {
+    document.getElementById("inPrice").value = 385000;
+    document.getElementById("inDown").value = 20;
+    document.getElementById("inClosing").value = 3;
+    document.getElementById("inRehab").value = 6000;
+    document.getElementById("inApr").value = 6.5;
+    document.getElementById("inTerm").value = 30;
+    document.getElementById("inRent").value = 3900;
+    document.getElementById("inVac").value = 5;
+    document.getElementById("inOther").value = 100;
+    document.getElementById("inTax").value = 4600;
+    document.getElementById("inIns").value = 1850;
+    document.getElementById("inHoa").value = 0;
+    document.getElementById("inUtil").value = 160;
+    document.getElementById("inMaint").value = 11;
+    document.getElementById("inMgmt").value = 8;
+    setMode("ltr");
+  });
+
+  document.getElementById("btnDemoStr").addEventListener("click", () => {
+    document.getElementById("inPrice").value = 420000;
+    document.getElementById("inDown").value = 20;
+    document.getElementById("inClosing").value = 3;
+    document.getElementById("inRehab").value = 18000;
+    document.getElementById("inApr").value = 6.75;
+    document.getElementById("inTerm").value = 30;
+    document.getElementById("inAdr").value = 245;
+    document.getElementById("inOcc").value = 68;
+    document.getElementById("inOta").value = 3;
+    document.getElementById("inClean").value = 220;
+    document.getElementById("inOther").value = 75;
+    document.getElementById("inTax").value = 4900;
+    document.getElementById("inIns").value = 2400;
+    document.getElementById("inHoa").value = 120;
+    document.getElementById("inUtil").value = 420;
+    document.getElementById("inMaint").value = 10;
+    document.getElementById("inMgmt").value = 18;
+    setMode("str");
+  });
+
+  document.getElementById("btnCopyMd").addEventListener("click", () => {
+    if (!lastCalc) return;
+    const md = [
+      "## 2027 Rental Property Underwriting (" + (lastCalc.mode === "str" ? "Airbnb / STR" : "Long-Term Rental") + ")",
+      "- Monthly Net Cash Flow: " + usd(lastCalc.moCf) + " (" + usd(lastCalc.annCf) + "/yr)",
+      "- Net Operating Income (NOI): " + usd(lastCalc.noi) + "/yr",
+      "- Cap Rate: " + lastCalc.capRate.toFixed(1) + "% | Cash-on-Cash: " + lastCalc.coc.toFixed(1) + "%",
+      "- DSCR: " + (lastCalc.dscr === null ? "All-Cash" : lastCalc.dscr.toFixed(2) + "x") + " | Break-Even Occ: " + Math.round(lastCalc.beOcc) + "%",
+      "",
+      "| Line Item | Monthly | Annual |",
+      "| --- | ---: | ---: |",
+      ...lastCalc.rows.map((r) => "| " + r[0] + " | " + usd(r[1]) + " | " + usd(r[2]) + " |")
+    ].join("\n");
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(md).then(() => {
+        document.getElementById("rpStatus").textContent = "Copied Markdown underwriting summary.";
+      }).catch(() => {
+        document.getElementById("rpStatus").textContent = "Copy unavailable in this browser context.";
+      });
+    }
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

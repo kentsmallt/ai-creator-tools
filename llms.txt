@@ -24,6 +24,8 @@
 - [2027 Creator & UGC Sponsorship Rate & Usage Rights Calculator](https://kentsmallt.github.io/ai-creator-tools/sponsorship-rate-calculator/): Calculate creator and UGC sponsorship floor, market, and +20% anchor quotes with itemized paid usage rights, Spark Ads whitelisting, and category exclusivity.
 - [Etsy Fee & Profit Calculator + Break-Even Price](https://kentsmallt.github.io/ai-creator-tools/etsy-fee-profit-calculator/): Etsy listing, transaction, payment processing and Offsite Ads fees per sale, net profit and margin, break-even item price, and discount sensitivity for handmade, POD and digital sellers.
 - [Print-on-Demand Profit & Pricing Calculator](https://kentsmallt.github.io/ai-creator-tools/print-on-demand-profit-calculator/): POD profit and margin per order after base cost, provider shipping, channel, payment and ad fees, with break-even price and target-margin price.
+- [Rental Property & Airbnb P&L Calculator](https://kentsmallt.github.io/ai-creator-tools/rental-property-pnl-calculator/): NOI, monthly cash flow, cap rate, cash-on-cash return, DSCR, mortgage payment and break-even occupancy for long-term and short-term rentals.
+- [ATS Resume Keyword Match & Gap Checker](https://kentsmallt.github.io/ai-creator-tools/ats-resume-keyword-checker/): Browser-only resume vs job description keyword match score, missing keywords, key phrases, quantified metrics and action-verb checks.
 
 ## Automation (paid / cloud)
 
