@@ -65,3 +65,6 @@
 - $79 USD: n8n Workflow Fix or 2-App Automation Setup (24h)
 - $99 USD: 1,000-Lead Email DNS/MX/SPF/DMARC Hygiene & Risk Audit (24h)
 - $149 USD: Shopify True Net Margin + 3-Competitor Pricing Snapshot (48h)
+- [MarginLumen Lemon Squeezy vs Paddle vs Dodo fee calculator](https://marginlumen.com/tools/lemon-squeezy-vs-paddle-vs-dodo-fee-calculator/): Merchant-of-record fee comparison.
+- [MarginLumen Shopify net profit and fee calculator](https://marginlumen.com/tools/shopify-net-profit-fee-calculator/): True net profit, fee rate and break-even ROAS.
+- [MarginLumen Mailchimp vs Kit vs Systeme.io](https://marginlumen.com/compare/mailchimp-vs-kit-vs-systeme-io/): Newsletter cost comparison with a disclosed Systeme.io affiliate link.
